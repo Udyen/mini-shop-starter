@@ -6,9 +6,10 @@ import type { Category, Product } from '../types'
 type CatalogueScreenProps = {
   products: Product[]
   category: Category | null
+  onAdd?: (id: string) => void
 }
 
-export function CatalogueScreen({ products, category }: CatalogueScreenProps) {
+export function CatalogueScreen({ products, category, onAdd }: CatalogueScreenProps) {
   const visible = products.filter(
     (product) => product.active && (category === null || product.category === category),
   )
@@ -24,7 +25,7 @@ export function CatalogueScreen({ products, category }: CatalogueScreenProps) {
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {visible.map((product) => (
             <li key={product.id}>
-              <ProductCard product={product} />
+              <ProductCard product={product} onAdd={onAdd} />
             </li>
           ))}
         </ul>

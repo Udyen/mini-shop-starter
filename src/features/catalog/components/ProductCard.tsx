@@ -29,7 +29,12 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
         <PriceTag paisa={product.price_paisa} />
         <StockBadge stock={product.stock} />
         {onAdd && (
-          <Button className="relative z-10 mt-auto" disabled={product.stock <= 0} onClick={() => onAdd(product.id)}>
+          <Button
+            className="relative z-10 mt-auto"
+            aria-label={`Add to cart: ${product.name}`}
+            disabled={product.stock <= 0}
+            onClick={() => onAdd(product.id)}
+          >
             Add to cart
           </Button>
         )}

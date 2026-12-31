@@ -7,9 +7,10 @@ import type { Category, Product } from '../types'
 type ProductDetailsScreenProps = {
   product: Product | undefined
   backTo: Category | null
+  onAdd?: (id: string) => void
 }
 
-export function ProductDetailsScreen({ product, backTo }: ProductDetailsScreenProps) {
+export function ProductDetailsScreen({ product, backTo, onAdd }: ProductDetailsScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null)
 
   // Start at the top and tell screen readers that the page changed.
@@ -38,6 +39,11 @@ export function ProductDetailsScreen({ product, backTo }: ProductDetailsScreenPr
             </h1>
             <PriceTag paisa={product.price_paisa} />
             <StockBadge stock={product.stock} />
+            {onAdd && (
+              <Button disabled={product.stock <= 0} onClick={() => onAdd(product.id)}>
+                Add to cart
+              </Button>
+            )}
             <p>{product.description}</p>
             <dl>
               <dt className="font-semibold">Material</dt>

@@ -61,7 +61,8 @@
     @apply bg-background font-sans text-base text-foreground;
   }
   h1,
-  h2 {
+  h2,
+  h3 {
     @apply font-serif;
   }
 }

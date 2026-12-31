@@ -14,3 +14,5 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2026-12-31 | Use # addresses for pages, with no routing package | Two screens do not need one yet |
 | 2026-12-31 | Set up the database before the phone test and cart | The student chose this order; neither step blocks it |
 | 2026-12-31 | Keep the tables and access rules in supabase/schema.sql | One file to review and run again |
+| 2026-12-31 | Keep cart product IDs and quantities in sessionStorage | The cart must survive the trip to Khalti; it ends when the tab closes |
+| 2026-12-31 | Use Sonner for short "added to cart" messages | Listed in COMPONENTS.md |
