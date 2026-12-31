@@ -10,3 +10,5 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2026-12-31 | Add 1 to 5 star ratings and written reviews after step 7 | Reviews need paid orders to exist first |
 | 2026-12-31 | Use teal and light grey with the default fonts | Clean and simple |
 | 2026-12-31 | Leave out real payments, delivery outside the Valley, custom bags, discount codes and wishlists | Keep the first version small |
+| 2026-12-31 | Build the catalogue with local sample details first | Supabase starts at step 4 |
+| 2026-12-31 | Use # addresses for pages, with no routing package | Two screens do not need one yet |
