@@ -2,9 +2,14 @@ import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { PriceTag } from '../components/PriceTag'
 import { StockBadge } from '../components/StockBadge'
-import type { Product } from '../types'
+import type { Category, Product } from '../types'
 
-export function ProductDetailsScreen({ product }: { product: Product | undefined }) {
+type ProductDetailsScreenProps = {
+  product: Product | undefined
+  backTo: Category | null
+}
+
+export function ProductDetailsScreen({ product, backTo }: ProductDetailsScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null)
 
   // Start at the top and tell screen readers that the page changed.
@@ -16,7 +21,7 @@ export function ProductDetailsScreen({ product }: { product: Product | undefined
   return (
     <div className="flex flex-col items-start gap-6">
       <Button asChild variant="outline">
-        <a href="#/">Back to all bags</a>
+        <a href={backTo ? `#/category/${backTo}` : '#/'}>Back to {backTo ?? 'all'} bags</a>
       </Button>
       {product ? (
         <article className="grid w-full gap-6 md:grid-cols-2">

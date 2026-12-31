@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { products } from '@/features/catalog/data/products'
 import { CatalogueScreen } from '@/features/catalog/screens/CatalogueScreen'
 import { ProductDetailsScreen } from '@/features/catalog/screens/ProductDetailsScreen'
@@ -10,6 +10,10 @@ export default function App() {
   const isDetails = page === 'bag'
   const product = isDetails ? products.find((item) => item.active && item.id === value) : undefined
   const category = page === 'category' ? (categories.find((item) => item === value) ?? null) : null
+
+  // Remember the chosen filter so the details page can lead back to it.
+  const [lastCategory, setLastCategory] = useState(category)
+  if (!isDetails && category !== lastCategory) setLastCategory(category)
 
   useEffect(() => {
     document.title = product ? `${product.name} | Jhola Ghar` : 'Jhola Ghar'
@@ -42,7 +46,7 @@ export default function App() {
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
         {isDetails ? (
-          <ProductDetailsScreen product={product} />
+          <ProductDetailsScreen product={product} backTo={lastCategory} />
         ) : (
           <CatalogueScreen products={products} category={category} />
         )}

@@ -39,7 +39,7 @@ For Tailwind 4, map each variable in `@theme inline` like this.
 ## Type and layout
 
 - Headings use --font-serif (Georgia, serif) and body uses --font-sans (system-ui, sans-serif).
-- Start body text at 16px and headings at 24px.
+- Start body text at 16px and headings at 24px. Use 18px for product card titles.
 - Use 4px for tiny gaps and multiples of 8px for larger spaces.
 - Use gap-1, gap-2, gap-4, gap-6 and gap-8 for 4, 8, 16, 24 and 32px.
 - Set --radius to 12px for rounded-lg cards and use rounded-md controls.
