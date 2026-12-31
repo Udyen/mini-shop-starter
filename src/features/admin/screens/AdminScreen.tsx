@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { CatalogueStatus } from '@/features/catalog/components/CatalogueStatus'
+import { LoadMessage } from '@/components/ui/load-message'
 import { PriceTag } from '@/features/catalog/components/PriceTag'
-import type { Product } from '@/features/catalog/types'
+import { useLoad } from '@/lib/useLoad'
 import { ProductForm } from '../components/ProductForm'
 import { listAllProducts } from '../data/adminProducts'
 
@@ -16,33 +15,9 @@ type AdminScreenProps = {
 }
 
 export function AdminScreen({ selected, onChanged }: AdminScreenProps) {
-  const [products, setProducts] = useState<Product[] | null>(null)
-  const [failed, setFailed] = useState(false)
-  const [attempt, setAttempt] = useState(0)
-
-  useEffect(() => {
-    let current = true
-    listAllProducts().then(
-      (rows) => {
-        if (!current) return
-        setProducts(rows)
-        setFailed(false)
-      },
-      () => current && setFailed(true),
-    )
-    return () => {
-      current = false
-    }
-  }, [attempt])
-
-  function reload() {
-    setProducts(null)
-    setFailed(false)
-    setAttempt((count) => count + 1)
-  }
-
-  if (failed) return <CatalogueStatus status="error" onRetry={reload} />
-  if (!products) return <CatalogueStatus status="loading" onRetry={reload} />
+  const { state, retry } = useLoad(listAllProducts)
+  if (state.status !== 'ready') return <LoadMessage status={state.status} what="the bags" onRetry={retry} />
+  const products = state.data
 
   if (selected) {
     const product = products.find((item) => item.id === selected)
@@ -62,7 +37,7 @@ export function AdminScreen({ selected, onChanged }: AdminScreenProps) {
               product={product}
               onSaved={() => {
                 toast('Bag saved')
-                reload()
+                retry()
                 onChanged()
                 window.location.hash = '#/admin'
               }}

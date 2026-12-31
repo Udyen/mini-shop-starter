@@ -20,3 +20,5 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2026-12-31 | Clear the cart on sign-out | A shared phone should not show the last person's choices |
 | 2026-12-31 | Allow JPG, PNG and WebP photos up to 2 MB | Keeps the shop fast on phone data; the storage bucket enforces it |
 | 2026-12-31 | Hide bags instead of deleting them | Old receipts still point to them |
+| 2026-12-31 | Do price, stock and payment changes inside two database functions | Two buyers or a page refresh cannot take the stock twice |
+| 2026-12-31 | Keep a payment pending unless Khalti clearly says completed, cancelled, expired or refunded | Never guess about money |

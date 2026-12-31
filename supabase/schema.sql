@@ -159,6 +159,115 @@ create policy "Admins add product photos" on storage.objects
   for insert to authenticated
   with check (bucket_id = 'product-images' and (select private.is_admin()));
 
+-- Payments (milestone 7). Only the server key can run these two functions. --
+
+-- True when a paid order needed more stock than was left. The owner checks it by hand.
+alter table public.orders add column if not exists stock_conflict boolean not null default false;
+
+-- Saves a pending order with the current names and prices, all together or not at all.
+create or replace function public.create_order(
+  p_user_id uuid, p_items jsonb, p_expected_total_paisa integer
+)
+returns jsonb
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_ids uuid[];
+  v_available integer;
+  v_total bigint;
+  v_order_id uuid;
+begin
+  select array_agg(distinct (item ->> 'product_id')::uuid) into v_ids
+  from jsonb_array_elements(p_items) as item;
+
+  -- Hold these rows so prices cannot change halfway through.
+  perform 1 from public.products where id = any (v_ids) order by id for share;
+
+  with wanted as (
+    select (item ->> 'product_id')::uuid as product_id, sum((item ->> 'quantity')::integer) as quantity
+    from jsonb_array_elements(p_items) as item
+    group by 1
+  )
+  select count(*), sum(p.price_paisa * w.quantity) into v_available, v_total
+  from wanted w
+  join public.products p on p.id = w.product_id
+  where p.active and w.quantity > 0 and p.stock >= w.quantity;
+
+  if v_ids is null or v_available <> cardinality(v_ids) then
+    return jsonb_build_object('result', 'unavailable');
+  end if;
+  if v_total <> p_expected_total_paisa then
+    return jsonb_build_object('result', 'quote_changed');
+  end if;
+
+  insert into public.orders (user_id, total_paisa) values (p_user_id, v_total)
+  returning id into v_order_id;
+
+  insert into public.order_items (order_id, product_id, product_name, unit_price_paisa, quantity)
+  select v_order_id, p.id, p.name, p.price_paisa, sum((item ->> 'quantity')::integer)
+  from jsonb_array_elements(p_items) as item
+  join public.products p on p.id = (item ->> 'product_id')::uuid
+  group by p.id, p.name, p.price_paisa;
+
+  return jsonb_build_object('result', 'created', 'order_id', v_order_id, 'total_paisa', v_total);
+end;
+$$;
+
+-- Marks a pending order paid and takes the stock once. Safe to call again.
+create or replace function public.confirm_payment(
+  p_order_id uuid, p_pidx text, p_transaction_id text, p_amount_paisa integer
+)
+returns text
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_order public.orders;
+  v_conflict boolean;
+begin
+  -- A second call waits here, then sees that the order is already paid.
+  select * into v_order from public.orders where id = p_order_id for update;
+  if not found then
+    raise exception 'Order not found';
+  end if;
+  if v_order.status <> 'pending' then
+    return v_order.status;
+  end if;
+  if v_order.pidx is distinct from p_pidx
+    or v_order.total_paisa is distinct from p_amount_paisa
+    or coalesce(p_transaction_id, '') = '' then
+    raise exception 'Payment does not match the order';
+  end if;
+
+  -- Lock in ID order so two payments cannot block each other.
+  perform 1 from public.products
+  where id in (select product_id from public.order_items where order_id = p_order_id)
+  order by id for update;
+
+  select exists (
+    select 1 from public.order_items i
+    join public.products p on p.id = i.product_id
+    where i.order_id = p_order_id and p.stock < i.quantity
+  ) into v_conflict;
+
+  update public.products p set stock = greatest(p.stock - i.quantity, 0)
+  from public.order_items i
+  where i.order_id = p_order_id and p.id = i.product_id;
+
+  -- A transaction ID used by another order breaks the unique rule and undoes everything.
+  update public.orders
+  set status = 'paid', transaction_id = p_transaction_id, stock_conflict = v_conflict
+  where id = p_order_id;
+  return 'paid';
+end;
+$$;
+
+revoke all on function public.create_order(uuid, jsonb, integer) from public, anon, authenticated;
+revoke all on function public.confirm_payment(uuid, text, text, integer) from public, anon, authenticated;
+grant execute on function public.create_order(uuid, jsonb, integer) to service_role;
+grant execute on function public.confirm_payment(uuid, text, text, integer) to service_role;
+
 -- Starter bags, added only when the table is empty. -----------------------
 -- TODO - Replace the sample descriptions, materials, stock counts and pictures.
 

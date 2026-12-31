@@ -16,7 +16,17 @@ See [Milestones](MILESTONES.md) for the order.
 | My orders and receipts | orders | Signed-in customers, own orders only |
 | Admin | admin | Shop owner only |
 
-TODO - Choose the web address path for each page.
+Every page address starts after a #, so refreshing always works.
+
+| Address | Page |
+| --- | --- |
+| #/ and #/category/school | Catalogue |
+| #/bag/ID | Product details |
+| #/account | Sign-up, sign-in and sign-out |
+| #/checkout | Checkout |
+| #/payment/ORDER_ID | Payment result |
+| #/orders and #/orders/ORDER_ID | My orders and a receipt |
+| #/admin, #/admin/new and #/admin/ID | Admin list, add and edit |
 
 ## Extra product fields
 
@@ -63,7 +73,7 @@ Store money as whole paisa (100 paisa = NPR 1).
 | --- | --- |
 | products | id, name, description, price_paisa, stock, image_path, active, category, material |
 | profiles | id (Auth user ID), role (customer or admin) |
-| orders | id, user_id, total_paisa, status, pidx (unique), transaction_id (unique), created_at |
+| orders | id, user_id, total_paisa, status, pidx (unique), transaction_id (unique), created_at, stock_conflict |
 | order_items | id, order_id, product_id, product_name, unit_price_paisa, quantity |
 
 Link orders.user_id to profiles.id.
@@ -110,6 +120,8 @@ Create the four tables above at step 4 and add this one later.
 React displays data, keeps the cart and uses Supabase Auth.
 Supabase stores rows and images and enforces access rules.
 The Vercel function checks the user, prices, stock and Khalti result.
+It calls two database functions, `create_order` and `confirm_payment`, so each step saves everything or nothing.
+Only the server key can run them.
 See [Checkout](features/checkout.md) for the payment sequence.
 
 ## Run later

@@ -14,7 +14,8 @@ Signed-in user, products, orders, order_items and Khalti sandbox lookup
 
 ## Rules
 
-TODO - Choose the return page path.
+Khalti returns the buyer to /payment-return, which opens #/payment/ORDER_ID.
+For the sandbox, use the secret key from https://develop-admin.khalti.com. Khalti lists test buyers in its [payment guide](https://docs.khalti.com/khalti-epayment/).
 Use one Vercel function at /api/payment with start and verify actions.
 
 1. Verify the Supabase session on both actions and use its user ID.
