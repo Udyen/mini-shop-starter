@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { products } from '@/features/catalog/data/products'
+import { CatalogueStatus } from '@/features/catalog/components/CatalogueStatus'
+import { useProducts } from '@/features/catalog/data/useProducts'
 import { CatalogueScreen } from '@/features/catalog/screens/CatalogueScreen'
 import { ProductDetailsScreen } from '@/features/catalog/screens/ProductDetailsScreen'
 import { categories } from '@/features/catalog/types'
 import { useHashPath } from '@/lib/useHashPath'
 
 export default function App() {
+  const { status, products, retry } = useProducts()
   const [, page, value] = useHashPath().split('/')
   const isDetails = page === 'bag'
   const product = isDetails ? products.find((item) => item.active && item.id === value) : undefined
@@ -45,7 +47,9 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-        {isDetails ? (
+        {status !== 'ready' ? (
+          <CatalogueStatus status={status} onRetry={retry} />
+        ) : isDetails ? (
           <ProductDetailsScreen product={product} backTo={lastCategory} />
         ) : (
           <CatalogueScreen products={products} category={category} />

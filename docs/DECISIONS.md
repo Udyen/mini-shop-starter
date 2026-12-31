@@ -12,3 +12,5 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2026-12-31 | Leave out real payments, delivery outside the Valley, custom bags, discount codes and wishlists | Keep the first version small |
 | 2026-12-31 | Build the catalogue with local sample details first | Supabase starts at step 4 |
 | 2026-12-31 | Use # addresses for pages, with no routing package | Two screens do not need one yet |
+| 2026-12-31 | Set up the database before the phone test and cart | The student chose this order; neither step blocks it |
+| 2026-12-31 | Keep the tables and access rules in supabase/schema.sql | One file to review and run again |

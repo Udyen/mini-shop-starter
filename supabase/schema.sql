@@ -1,0 +1,168 @@
+-- Jhola Ghar database setup (milestone 4).
+-- Paste this whole file into Supabase > SQL Editor and choose Run.
+-- It is safe to run again. It never deletes your rows.
+-- Money is stored in whole paisa (100 paisa = NPR 1).
+
+begin;
+
+-- Tables ---------------------------------------------------------------
+
+create table if not exists public.products (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (length(trim(name)) > 0),
+  description text not null default '',
+  price_paisa integer not null check (price_paisa > 0),
+  stock integer not null default 0 check (stock >= 0),
+  image_path text not null default '',
+  active boolean not null default true,
+  category text not null check (category in ('school', 'work', 'party', 'casual')),
+  material text not null default ''
+);
+
+create table if not exists public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  role text not null default 'customer' check (role in ('customer', 'admin'))
+);
+
+create table if not exists public.orders (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles (id),
+  total_paisa integer not null check (total_paisa > 0),
+  status text not null default 'pending' check (status in ('pending', 'paid', 'failed')),
+  pidx text unique,
+  transaction_id text unique,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.order_items (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders (id) on delete cascade,
+  product_id uuid not null references public.products (id),
+  product_name text not null,
+  unit_price_paisa integer not null check (unit_price_paisa > 0),
+  quantity integer not null check (quantity > 0)
+);
+
+create index if not exists orders_user_id_idx on public.orders (user_id);
+create index if not exists order_items_order_id_idx on public.order_items (order_id);
+create index if not exists order_items_product_id_idx on public.order_items (product_id);
+
+-- Row Level Security: with no matching policy, access is refused. --------
+
+alter table public.products enable row level security;
+alter table public.profiles enable row level security;
+alter table public.orders enable row level security;
+alter table public.order_items enable row level security;
+
+-- Start from no access, then allow only what each role needs.
+revoke all on public.products, public.profiles, public.orders, public.order_items
+  from anon, authenticated;
+grant select on public.products to anon, authenticated;
+grant insert, update on public.products to authenticated;
+grant select on public.profiles, public.orders, public.order_items to authenticated;
+grant all on public.products, public.profiles, public.orders, public.order_items
+  to service_role;
+
+-- Helpers live in a private schema, so the browser cannot call them directly.
+create schema if not exists private;
+grant usage on schema private to authenticated;
+
+create or replace function private.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = (select auth.uid()) and role = 'admin'
+  );
+$$;
+revoke all on function private.is_admin() from public;
+grant execute on function private.is_admin() to authenticated;
+
+-- Products: everyone reads active bags. Admins read and edit all of them.
+-- There is no delete policy. Hide a bag by setting active to false.
+drop policy if exists "Everyone reads active products" on public.products;
+create policy "Everyone reads active products" on public.products
+  for select to anon, authenticated using (active);
+
+drop policy if exists "Admins read all products" on public.products;
+create policy "Admins read all products" on public.products
+  for select to authenticated using ((select private.is_admin()));
+
+drop policy if exists "Admins add products" on public.products;
+create policy "Admins add products" on public.products
+  for insert to authenticated with check ((select private.is_admin()));
+
+drop policy if exists "Admins update products" on public.products;
+create policy "Admins update products" on public.products
+  for update to authenticated
+  using ((select private.is_admin())) with check ((select private.is_admin()));
+
+-- Profiles: read your own. Nobody can change a role from the browser.
+drop policy if exists "Users read their own profile" on public.profiles;
+create policy "Users read their own profile" on public.profiles
+  for select to authenticated using (id = (select auth.uid()));
+
+-- Orders: customers read their own. Only trusted server code writes them.
+drop policy if exists "Customers read their own orders" on public.orders;
+create policy "Customers read their own orders" on public.orders
+  for select to authenticated using (user_id = (select auth.uid()));
+
+drop policy if exists "Customers read their own order items" on public.order_items;
+create policy "Customers read their own order items" on public.order_items
+  for select to authenticated using (
+    exists (
+      select 1 from public.orders
+      where orders.id = order_items.order_id
+        and orders.user_id = (select auth.uid())
+    )
+  );
+
+-- Create a customer profile for each new sign-up. ------------------------
+
+create or replace function private.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id) values (new.id) on conflict (id) do nothing;
+  return new;
+end;
+$$;
+revoke all on function private.handle_new_user() from public;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function private.handle_new_user();
+
+-- Cover anyone who signed up before this file was run.
+insert into public.profiles (id) select id from auth.users on conflict (id) do nothing;
+
+-- Starter bags, added only when the table is empty. -----------------------
+-- TODO - Replace the sample descriptions, materials, stock counts and pictures.
+
+insert into public.products (name, description, price_paisa, stock, image_path, category, material)
+select * from (values
+  ('Casual fabric tote', 'Sample description: a light bag for everyday trips.',
+    80000, 10, '/images/products/casual-fabric-tote.svg', 'casual', 'Sample: fabric'),
+  ('Durable school backpack', 'Sample description: a strong backpack for books and class supplies.',
+    150000, 3, '/images/products/durable-school-backpack.svg', 'school', 'Sample: durable fabric'),
+  ('Work laptop bag', 'Sample description: a bag for carrying a laptop and papers to work.',
+    200000, 10, '/images/products/work-laptop-bag.svg', 'work', 'Sample: durable fabric')
+) as starter
+where not exists (select 1 from public.products);
+
+commit;
+
+-- You should see four rows, each with rls_enabled = true.
+select relname as table_name, relrowsecurity as rls_enabled
+from pg_class
+where relnamespace = 'public'::regnamespace
+  and relname in ('products', 'profiles', 'orders', 'order_items')
+order by relname;

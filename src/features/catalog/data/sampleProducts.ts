@@ -2,8 +2,8 @@ import type { Product } from '../types'
 
 // Names, categories and prices come from docs/CONTEXT.md.
 // TODO - Replace the sample descriptions, materials, stock counts and pictures.
-// These move to Supabase at step 4.
-export const products: Product[] = [
+// The shop shows these only until Supabase is set up. See supabase/schema.sql.
+export const sampleProducts: Product[] = [
   {
     id: 'casual-fabric-tote',
     name: 'Casual fabric tote',

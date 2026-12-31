@@ -40,6 +40,8 @@ src/
   lib/           Supabase client and money helpers
 api/
   payment.ts     One Vercel function for starting and verifying payment
+supabase/
+  schema.sql     Tables, access rules and starter bags
 ```
 
 Keep each feature's screens, components and data helpers together.
