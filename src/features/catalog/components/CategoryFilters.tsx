@@ -1,18 +1,11 @@
 import { Button } from '@/components/ui/button'
-import { categories, type Category } from '../types'
-
-const labels: Record<Category, string> = {
-  school: 'School',
-  work: 'Work',
-  party: 'Party',
-  casual: 'Casual',
-}
+import { categories, categoryLabels, type Category } from '../types'
 
 export function CategoryFilters({ selected }: { selected: Category | null }) {
   const options = [
     { label: 'All', href: '#/', active: selected === null },
     ...categories.map((category) => ({
-      label: labels[category],
+      label: categoryLabels[category],
       href: `#/category/${category}`,
       active: selected === category,
     })),

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { PriceTag } from '../components/PriceTag'
+import { ProductPhoto } from '../components/ProductPhoto'
 import { StockBadge } from '../components/StockBadge'
 import type { Category, Product } from '../types'
 
@@ -26,13 +27,7 @@ export function ProductDetailsScreen({ product, backTo, onAdd }: ProductDetailsS
       </Button>
       {product ? (
         <article className="grid w-full gap-6 md:grid-cols-2">
-          <img
-            src={product.image_path}
-            alt={`Placeholder drawing of the ${product.name}`}
-            width={400}
-            height={300}
-            className="aspect-4/3 w-full rounded-lg border object-cover"
-          />
+          <ProductPhoto product={product} className="rounded-lg border" />
           <div className="flex flex-col gap-4">
             <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold outline-none">
               {product.name}

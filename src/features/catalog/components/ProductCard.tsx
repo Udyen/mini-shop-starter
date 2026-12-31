@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Product } from '../types'
 import { PriceTag } from './PriceTag'
+import { ProductPhoto } from './ProductPhoto'
 import { StockBadge } from './StockBadge'
 
 type ProductCardProps = {
@@ -12,13 +13,7 @@ type ProductCardProps = {
 export function ProductCard({ product, onAdd }: ProductCardProps) {
   return (
     <Card className="relative h-full overflow-hidden focus-within:ring-2 focus-within:ring-ring hover:border-primary">
-      <img
-        src={product.image_path}
-        alt={`Placeholder drawing of the ${product.name}`}
-        width={400}
-        height={300}
-        className="aspect-4/3 w-full border-b object-cover"
-      />
+      <ProductPhoto product={product} className="border-b" />
       <CardContent className="flex flex-1 flex-col gap-2">
         <h2 className="text-lg font-semibold">
           {/* The link covers the whole card, so a tap anywhere opens the bag. */}

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { Toaster } from '@/components/ui/sonner'
+import { AdminScreen } from '@/features/admin/screens/AdminScreen'
 import { useAuth } from '@/features/auth/data/useAuth'
 import { AccountScreen } from '@/features/auth/screens/AccountScreen'
 import { SignInScreen } from '@/features/auth/screens/SignInScreen'
@@ -17,7 +18,7 @@ const navItem =
   'flex min-h-11 flex-1 items-center justify-center rounded-md px-2 font-medium whitespace-nowrap text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-muted lg:px-4'
 
 export default function App() {
-  const { status, products, retry } = useProducts()
+  const { status, products, retry, refresh } = useProducts()
   const auth = useAuth()
   const cart = useCart(products)
   const [cartOpen, setCartOpen] = useState(false)
@@ -30,7 +31,8 @@ export default function App() {
   // Supabase sends an expired email link back to "#error=...".
   const linkExpired = path.startsWith('error=')
   const isAccount = page === 'account' || linkExpired
-  const isShop = !isDetails && !isAccount
+  const isAdmin = page === 'admin'
+  const isShop = !isDetails && !isAccount && !isAdmin
 
   // Remember the chosen filter so the details page can lead back to it.
   const [lastCategory, setLastCategory] = useState(category)
@@ -62,6 +64,12 @@ export default function App() {
       if (!auth.user) return <SignInScreen linkExpired={linkExpired} />
       return <AccountScreen user={auth.user} onSignedOut={cart.clear} />
     }
+    if (isAdmin) {
+      if (!auth.ready || (auth.user && !auth.role)) return <p role="status">Loading...</p>
+      if (!auth.user) return <SignInScreen message="Sign in with the shop owner's account." />
+      if (auth.role !== 'admin') return <p role="alert">Only the shop owner can open this page.</p>
+      return <AdminScreen selected={value} onChanged={refresh} />
+    }
     if (status !== 'ready') return <CatalogueStatus status={status} onRetry={retry} />
     if (isDetails) return <ProductDetailsScreen product={product} backTo={lastCategory} onAdd={addToCart} />
     return <CatalogueScreen products={products} category={category} onAdd={addToCart} />
@@ -91,6 +99,11 @@ export default function App() {
             <a href="#/account" aria-current={isAccount ? 'page' : undefined} className={navItem}>
               {auth.user ? 'Account' : 'Sign in'}
             </a>
+            {auth.role === 'admin' && (
+              <a href="#/admin" aria-current={isAdmin ? 'page' : undefined} className={navItem}>
+                Admin
+              </a>
+            )}
           </nav>
         </div>
       </header>

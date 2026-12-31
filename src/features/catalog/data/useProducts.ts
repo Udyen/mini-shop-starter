@@ -38,5 +38,10 @@ export function useProducts() {
     setAttempt((count) => count + 1)
   }
 
-  return { ...state, retry }
+  /** Loads again without hiding the bags already on screen. */
+  function refresh() {
+    setAttempt((count) => count + 1)
+  }
+
+  return { ...state, retry, refresh }
 }

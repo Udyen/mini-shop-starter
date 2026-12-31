@@ -1,4 +1,4 @@
--- Jhola Ghar database setup (milestone 4).
+-- Jhola Ghar database setup (milestones 4 to 7).
 -- Paste this whole file into Supabase > SQL Editor and choose Run.
 -- It is safe to run again. It never deletes your rows.
 -- Money is stored in whole paisa (100 paisa = NPR 1).
@@ -143,6 +143,21 @@ create trigger on_auth_user_created
 
 -- Cover anyone who signed up before this file was run.
 insert into public.profiles (id) select id from auth.users on conflict (id) do nothing;
+
+-- Product photos (milestone 6). Everyone can view them. Only admins can add them.
+-- The bucket itself refuses other file types and anything over 2 MB. -------
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('product-images', 'product-images', true, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Admins add product photos" on storage.objects;
+create policy "Admins add product photos" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'product-images' and (select private.is_admin()));
 
 -- Starter bags, added only when the table is empty. -----------------------
 -- TODO - Replace the sample descriptions, materials, stock counts and pictures.
