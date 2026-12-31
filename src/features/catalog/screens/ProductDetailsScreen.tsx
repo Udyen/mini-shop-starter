@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { PriceTag } from '../components/PriceTag'
 import { ProductPhoto } from '../components/ProductPhoto'
@@ -9,9 +9,11 @@ type ProductDetailsScreenProps = {
   product: Product | undefined
   backTo: Category | null
   onAdd?: (id: string) => void
+  /** Shown below the bag, such as its reviews. */
+  children?: ReactNode
 }
 
-export function ProductDetailsScreen({ product, backTo, onAdd }: ProductDetailsScreenProps) {
+export function ProductDetailsScreen({ product, backTo, onAdd, children }: ProductDetailsScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null)
 
   // Start at the top and tell screen readers that the page changed.
@@ -51,6 +53,7 @@ export function ProductDetailsScreen({ product, backTo, onAdd }: ProductDetailsS
           We could not find that bag
         </h1>
       )}
+      {product && children}
     </div>
   )
 }

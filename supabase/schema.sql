@@ -1,4 +1,4 @@
--- Jhola Ghar database setup (milestones 4 to 7).
+-- Jhola Ghar database setup (milestones 4 to 7, and reviews).
 -- Paste this whole file into Supabase > SQL Editor and choose Run.
 -- It is safe to run again. It never deletes your rows.
 -- Money is stored in whole paisa (100 paisa = NPR 1).
@@ -268,6 +268,67 @@ revoke all on function public.confirm_payment(uuid, text, text, integer) from pu
 grant execute on function public.create_order(uuid, jsonb, integer) to service_role;
 grant execute on function public.confirm_payment(uuid, text, text, integer) to service_role;
 
+-- Reviews (after milestone 7). One per customer and bag, from paid orders only. --
+
+create table if not exists public.reviews (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references public.products (id),
+  user_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  rating smallint not null check (rating between 1 and 5),
+  comment text not null check (length(trim(comment)) between 1 and 1000),
+  created_at timestamptz not null default now(),
+  unique (product_id, user_id)
+);
+alter table public.reviews enable row level security;
+revoke all on public.reviews from anon, authenticated;
+-- user_id is left out on purpose, so the browser can never read or choose it.
+grant select (id, product_id, rating, comment, created_at) on public.reviews to anon, authenticated;
+grant insert (product_id, rating, comment) on public.reviews to authenticated;
+grant all on public.reviews to service_role;
+
+create or replace function private.has_bought(p_product_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.orders o
+    join public.order_items i on i.order_id = o.id
+    where o.user_id = (select auth.uid()) and o.status = 'paid' and i.product_id = p_product_id
+  );
+$$;
+revoke all on function private.has_bought(uuid) from public;
+grant execute on function private.has_bought(uuid) to authenticated;
+
+-- Tells the page whether to show the review form. The insert rule below still decides.
+create or replace function public.can_review(p_product_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select private.has_bought(p_product_id) and not exists (
+    select 1 from public.reviews
+    where product_id = p_product_id and user_id = (select auth.uid())
+  );
+$$;
+revoke all on function public.can_review(uuid) from public, anon, authenticated;
+grant execute on function public.can_review(uuid) to authenticated;
+
+drop policy if exists "Everyone reads reviews of active products" on public.reviews;
+create policy "Everyone reads reviews of active products" on public.reviews
+  for select to anon, authenticated using (
+    exists (select 1 from public.products where products.id = reviews.product_id and products.active)
+  );
+
+drop policy if exists "Buyers add one review" on public.reviews;
+create policy "Buyers add one review" on public.reviews
+  for insert to authenticated
+  with check (user_id = (select auth.uid()) and private.has_bought(product_id));
+
 -- Starter bags, added only when the table is empty. -----------------------
 -- TODO - Replace the sample descriptions, materials, stock counts and pictures.
 
@@ -284,9 +345,9 @@ where not exists (select 1 from public.products);
 
 commit;
 
--- You should see four rows, each with rls_enabled = true.
+-- You should see five rows, each with rls_enabled = true.
 select relname as table_name, relrowsecurity as rls_enabled
 from pg_class
 where relnamespace = 'public'::regnamespace
-  and relname in ('products', 'profiles', 'orders', 'order_items')
+  and relname in ('products', 'profiles', 'orders', 'order_items', 'reviews')
 order by relname;

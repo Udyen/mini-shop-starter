@@ -107,8 +107,8 @@ Create the four tables above at step 4 and add this one later.
 - Everyone can read reviews of active products, but never show a customer's email or user ID.
 - Only a signed-in customer with a paid order for that product can add a review.
   Enforce this in Supabase, not only on the page.
-- TODO - Decide what name to show beside a review.
-- TODO - Decide whether customers can edit reviews and how the owner removes bad ones.
+- Show "Verified buyer" beside each review instead of a name.
+- Customers cannot edit a review. The owner can delete a bad one in the Supabase Table Editor.
 
 ## Delivery details
 

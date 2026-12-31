@@ -16,6 +16,7 @@ import { CheckoutScreen } from '@/features/checkout/screens/CheckoutScreen'
 import { PaymentReturnScreen } from '@/features/checkout/screens/PaymentReturnScreen'
 import { OrdersScreen } from '@/features/orders/screens/OrdersScreen'
 import { ReceiptScreen } from '@/features/orders/screens/ReceiptScreen'
+import { Reviews } from '@/features/reviews/components/Reviews'
 import { useHashPath } from '@/lib/useHashPath'
 
 const navItem =
@@ -104,7 +105,13 @@ export default function App() {
     }
     if (status !== 'ready') return <LoadMessage status={status} what="the bags" onRetry={retry} />
     if (isCheckout) return <CheckoutScreen lines={cart.lines} onEditCart={openCart} onChanged={refresh} />
-    if (isDetails) return <ProductDetailsScreen product={product} backTo={lastCategory} onAdd={addToCart} />
+    if (isDetails) {
+      return (
+        <ProductDetailsScreen product={product} backTo={lastCategory} onAdd={addToCart}>
+          {product && <Reviews key={product.id} productId={product.id} signedIn={auth.user !== null} />}
+        </ProductDetailsScreen>
+      )
+    }
     return <CatalogueScreen products={products} category={category} onAdd={addToCart} />
   }
 
