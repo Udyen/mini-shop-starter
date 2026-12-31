@@ -18,7 +18,10 @@ Let guests browse and fill a cart.
 Ask them to sign in before payment.
 Let Supabase Auth handle passwords.
 Keep the cart during sign-in and clear private data on sign-out.
-TODO - Write a friendly sign-in message.
+The sign-in page says "Welcome! Sign in to pay for bags and see your orders."
+In Supabase, keep **Confirm email** on and set the minimum password length to 8.
+Add each address you use, such as http://localhost:5173/ and the live site, to the allowed Redirect URLs.
+Open the confirmation link in the same browser to be signed in straight away. In another browser, confirm and then sign in.
 
 ## Acceptance checklist
 

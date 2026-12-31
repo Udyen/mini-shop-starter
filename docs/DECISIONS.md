@@ -16,3 +16,5 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2026-12-31 | Keep the tables and access rules in supabase/schema.sql | One file to review and run again |
 | 2026-12-31 | Keep cart product IDs and quantities in sessionStorage | The cart must survive the trip to Khalti; it ends when the tab closes |
 | 2026-12-31 | Use Sonner for short "added to cart" messages | Listed in COMPONENTS.md |
+| 2026-12-31 | Show the sign-in form in place of a private page | The buyer continues where they were after signing in |
+| 2026-12-31 | Clear the cart on sign-out | A shared phone should not show the last person's choices |

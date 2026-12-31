@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { Toaster } from '@/components/ui/sonner'
+import { useAuth } from '@/features/auth/data/useAuth'
+import { AccountScreen } from '@/features/auth/screens/AccountScreen'
+import { SignInScreen } from '@/features/auth/screens/SignInScreen'
 import { CartSheet } from '@/features/cart/components/CartSheet'
 import { useCart } from '@/features/cart/data/useCart'
 import { CatalogueStatus } from '@/features/catalog/components/CatalogueStatus'
@@ -15,20 +18,32 @@ const navItem =
 
 export default function App() {
   const { status, products, retry } = useProducts()
+  const auth = useAuth()
   const cart = useCart(products)
   const [cartOpen, setCartOpen] = useState(false)
-  const [, page, value] = useHashPath().split('/')
+
+  const path = useHashPath()
+  const [, page = '', value] = path.split('/')
   const isDetails = page === 'bag'
   const product = isDetails ? products.find((item) => item.active && item.id === value) : undefined
   const category = page === 'category' ? (categories.find((item) => item === value) ?? null) : null
+  // Supabase sends an expired email link back to "#error=...".
+  const linkExpired = path.startsWith('error=')
+  const isAccount = page === 'account' || linkExpired
+  const isShop = !isDetails && !isAccount
 
   // Remember the chosen filter so the details page can lead back to it.
   const [lastCategory, setLastCategory] = useState(category)
-  if (!isDetails && category !== lastCategory) setLastCategory(category)
+  if (isShop && category !== lastCategory) setLastCategory(category)
 
   useEffect(() => {
     document.title = product ? `${product.name} | Jhola Ghar` : 'Jhola Ghar'
   }, [product])
+
+  // Other pages start at the top. The catalogue keeps its place when going back.
+  useEffect(() => {
+    if (!isShop) window.scrollTo(0, 0)
+  }, [isShop, path])
 
   function addToCart(id: string) {
     const name = products.find((item) => item.id === id)?.name
@@ -39,6 +54,17 @@ export default function App() {
   function openCart() {
     toast.dismiss() // A message would cover the cart's Close button.
     setCartOpen(true)
+  }
+
+  function renderPage(): ReactNode {
+    if (isAccount) {
+      if (!auth.ready) return <p role="status">Loading...</p>
+      if (!auth.user) return <SignInScreen linkExpired={linkExpired} />
+      return <AccountScreen user={auth.user} onSignedOut={cart.clear} />
+    }
+    if (status !== 'ready') return <CatalogueStatus status={status} onRetry={retry} />
+    if (isDetails) return <ProductDetailsScreen product={product} backTo={lastCategory} onAdd={addToCart} />
+    return <CatalogueScreen products={products} category={category} onAdd={addToCart} />
   }
 
   return (
@@ -56,24 +82,19 @@ export default function App() {
             aria-label="Main"
             className="fixed inset-x-0 bottom-0 z-20 flex border-t bg-card p-2 shadow-lg lg:static lg:border-0 lg:p-0 lg:shadow-none"
           >
-            <a href="#/" aria-current={isDetails ? undefined : 'page'} className={navItem}>
+            <a href="#/" aria-current={isShop ? 'page' : undefined} className={navItem}>
               Shop
             </a>
             <button type="button" className={navItem} onClick={openCart}>
               Cart ({cart.count})
             </button>
+            <a href="#/account" aria-current={isAccount ? 'page' : undefined} className={navItem}>
+              {auth.user ? 'Account' : 'Sign in'}
+            </a>
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-        {status !== 'ready' ? (
-          <CatalogueStatus status={status} onRetry={retry} />
-        ) : isDetails ? (
-          <ProductDetailsScreen product={product} backTo={lastCategory} onAdd={addToCart} />
-        ) : (
-          <CatalogueScreen products={products} category={category} onAdd={addToCart} />
-        )}
-      </main>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{renderPage()}</main>
       <CartSheet cart={cart} open={cartOpen} onOpenChange={setCartOpen} />
       <Toaster />
     </div>
