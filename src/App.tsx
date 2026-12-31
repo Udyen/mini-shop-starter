@@ -8,6 +8,7 @@ import { AccountScreen } from '@/features/auth/screens/AccountScreen'
 import { SignInScreen } from '@/features/auth/screens/SignInScreen'
 import { CartSheet } from '@/features/cart/components/CartSheet'
 import { useCart } from '@/features/cart/data/useCart'
+import { OfflineNotice } from '@/features/catalog/components/OfflineNotice'
 import { useProducts } from '@/features/catalog/data/useProducts'
 import { CatalogueScreen } from '@/features/catalog/screens/CatalogueScreen'
 import { ProductDetailsScreen } from '@/features/catalog/screens/ProductDetailsScreen'
@@ -23,7 +24,7 @@ const navItem =
   'flex min-h-11 flex-1 items-center justify-center rounded-md px-1 font-medium whitespace-nowrap text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-muted lg:px-4'
 
 export default function App() {
-  const { status, products, retry, refresh } = useProducts()
+  const { status, products, offlineSince, retry, refresh } = useProducts()
   const auth = useAuth()
   const cart = useCart(products)
   const [cartOpen, setCartOpen] = useState(false)
@@ -104,7 +105,7 @@ export default function App() {
       if (isOrders) return <OrdersScreen key={auth.user.id} />
     }
     if (status !== 'ready') return <LoadMessage status={status} what="the bags" onRetry={retry} />
-    if (isCheckout) return <CheckoutScreen lines={cart.lines} onEditCart={openCart} onChanged={refresh} />
+    if (isCheckout) return <CheckoutScreen lines={cart.lines} onEditCart={openCart} onChanged={refresh} offline={offlineSince !== null} />
     if (isDetails) {
       return (
         <ProductDetailsScreen product={product} backTo={lastCategory} onAdd={addToCart}>
@@ -150,7 +151,10 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{renderPage()}</main>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+        {offlineSince !== null && <OfflineNotice savedAt={offlineSince} onRetry={refresh} />}
+        {renderPage()}
+      </main>
       <CartSheet cart={cart} open={cartOpen} onOpenChange={setCartOpen} onCheckout={checkOut} />
       <Toaster />
     </div>

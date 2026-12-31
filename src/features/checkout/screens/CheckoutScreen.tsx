@@ -16,9 +16,10 @@ type CheckoutScreenProps = {
   onEditCart: () => void
   /** Loads the latest prices and stock. */
   onChanged: () => void
+  offline: boolean
 }
 
-export function CheckoutScreen({ lines, onEditCart, onChanged }: CheckoutScreenProps) {
+export function CheckoutScreen({ lines, onEditCart, onChanged, offline }: CheckoutScreenProps) {
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<keyof typeof messages | null>(null)
 
@@ -74,8 +75,8 @@ export function CheckoutScreen({ lines, onEditCart, onChanged }: CheckoutScreenP
             This is a test shop. Khalti opens in test mode, no real money is taken and no bag is delivered.
           </p>
           <div className="flex flex-col gap-2 md:flex-row-reverse">
-            <Button className="flex-1" disabled={busy} onClick={pay}>
-              {busy ? 'Opening Khalti...' : 'Pay with Khalti (test)'}
+            <Button className="flex-1" disabled={busy || offline} onClick={pay}>
+              {offline ? 'Go online to pay' : busy ? 'Opening Khalti...' : 'Pay with Khalti (test)'}
             </Button>
             <Button className="flex-1" variant="outline" disabled={busy} onClick={onEditCart}>
               Change cart

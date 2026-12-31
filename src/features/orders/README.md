@@ -1,1 +1,1 @@
-TODO - Add your order list and receipt screens here.
+The order list and receipts. See [the guide](../../../docs/features/orders.md).

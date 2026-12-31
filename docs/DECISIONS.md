@@ -23,3 +23,5 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2026-12-31 | Do price, stock and payment changes inside two database functions | Two buyers or a page refresh cannot take the stock twice |
 | 2026-12-31 | Keep a payment pending unless Khalti clearly says completed, cancelled, expired or refunded | Never guess about money |
 | 2026-12-31 | Show "Verified buyer" beside reviews and allow no edits | Simplest choice that keeps names private; the student can change it |
+| 2026-12-31 | Save only the public catalogue and its photos for offline use | Accounts, orders and payments must never be cached |
+| 2026-12-31 | Leave the optional Capacitor app for later | Finish the web shop first |

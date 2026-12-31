@@ -25,6 +25,10 @@ Cloudflare can manage DNS if your domain supports delegation.
 4. Set the variables below in Vercel Project Settings for each environment you use.
 5. Deploy and open the generated HTTPS address.
 6. Use a stable public address for the Khalti sandbox return page.
+7. In Supabase, run all of supabase/schema.sql in the SQL Editor. Run it again whenever the file changes.
+8. In Supabase Authentication settings, set the Site URL to this address and add it to Redirect URLs.
+
+[vercel.json](../vercel.json) holds the build settings and sends /payment-return to the app.
 
 | Variable | Value |
 | --- | --- |
