@@ -1,7 +1,10 @@
 # Shop style
 
-TODO - Choose your colours and font pair.
-Start with these defaults and check both themes after each change.
+Jhola Ghar uses teal and light grey for a clean, simple look.
+Headings use Georgia and body text uses the device's own font.
+Check both themes after each change.
+
+- TODO - Choose a logo or use the shop name as text.
 
 ## Colour tokens
 
@@ -41,6 +44,13 @@ For Tailwind 4, map each variable in `@theme inline` like this.
 - Use gap-1, gap-2, gap-4, gap-6 and gap-8 for 4, 8, 16, 24 and 32px.
 - Set --radius to 12px for rounded-lg cards and use rounded-md controls.
 - Use shadow-sm on cards and shadow-lg on floating panels.
+
+## Shop details
+
+- Show prices as NPR with two decimals, such as NPR 800.00.
+- Show ratings as stars in the primary colour with the number beside them, such as "4 out of 5".
+- Make each star a labelled button of at least 44 by 44px when choosing a rating.
+- Let the category filters wrap on small phones.
 
 ## Do
 

@@ -4,4 +4,9 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 
 | Date | Decision | Why |
 | --- | --- | --- |
-| | | |
+| 2026-12-31 | Name the shop Jhola Ghar | Short, local and says what we sell |
+| 2026-12-31 | Start with three bags at NPR 800, 1,500 and 2,000 | Close to similar bags sold online in Nepal; prices may change |
+| 2026-12-31 | Design for school and college students in the Kathmandu Valley | They are the main buyers |
+| 2026-12-31 | Add 1 to 5 star ratings and written reviews after step 7 | Reviews need paid orders to exist first |
+| 2026-12-31 | Use teal and light grey with the default fonts | Clean and simple |
+| 2026-12-31 | Leave out real payments, delivery outside the Valley, custom bags, discount codes and wishlists | Keep the first version small |

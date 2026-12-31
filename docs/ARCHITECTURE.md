@@ -1,6 +1,28 @@
 # How the shop fits together
 
-TODO - List your pages and any extra product fields here.
+Jhola Ghar uses React, Vite, TypeScript, Tailwind CSS and shadcn/ui.
+Supabase starts at step 4, Khalti sandbox at step 7 and the live Vercel site at step 8.
+See [Milestones](MILESTONES.md) for the order.
+
+## Pages
+
+| Page | Feature folder | Who can open it |
+| --- | --- | --- |
+| Catalogue (first page) | catalog | Everyone |
+| Product details | catalog, with reviews added later | Everyone |
+| Cart side panel | cart | Everyone |
+| Sign-up and sign-in | auth | Everyone |
+| Checkout and payment return | checkout | Signed-in customers |
+| My orders and receipts | orders | Signed-in customers, own orders only |
+| Admin | admin | Shop owner only |
+
+TODO - Choose the web address path for each page.
+
+## Extra product fields
+
+- category - school, work, party or casual
+- material - a short description, such as the fabric type
+- TODO - Decide whether bags need sizes or colour choices.
 
 ## Planned folders
 
@@ -13,6 +35,7 @@ src/
     admin/       Products and images
     checkout/    Review and payment return
     orders/      Customer receipts
+    reviews/     Star ratings and written reviews (after step 7)
   components/ui/ Shared shadcn controls
   lib/           Supabase client and money helpers
 api/
@@ -36,7 +59,7 @@ Store money as whole paisa (100 paisa = NPR 1).
 
 | Table | Columns |
 | --- | --- |
-| products | id, name, description, price_paisa, stock, image_path, active |
+| products | id, name, description, price_paisa, stock, image_path, active, category, material |
 | profiles | id (Auth user ID), role (customer or admin) |
 | orders | id, user_id, total_paisa, status, pidx (unique), transaction_id (unique), created_at |
 | order_items | id, order_id, product_id, product_name, unit_price_paisa, quantity |
@@ -58,6 +81,27 @@ These rules decide which rows a user can read or change.
 - Only the project owner assigns admins in Supabase.
 - Customers can read only their orders and those orders' items.
 - Only trusted server code can write orders and items.
+
+## Reviews table (after step 7)
+
+Create the four tables above at step 4 and add this one later.
+
+| Table | Columns |
+| --- | --- |
+| reviews | id, product_id, user_id, rating, comment, created_at |
+
+- Allow whole-number ratings from 1 to 5 only.
+- Allow one review per customer for each product.
+- Everyone can read reviews of active products, but never show a customer's email or user ID.
+- Only a signed-in customer with a paid order for that product can add a review.
+  Enforce this in Supabase, not only on the page.
+- TODO - Decide what name to show beside a review.
+- TODO - Decide whether customers can edit reviews and how the owner removes bad ones.
+
+## Delivery details
+
+- TODO - Decide where to store the delivery address and phone number.
+  The orders table has no fields for them yet. Only the customer and shop owner should see them.
 
 ## Browser and server
 

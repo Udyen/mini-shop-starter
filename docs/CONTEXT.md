@@ -1,18 +1,54 @@
 # My shop
 
-- Shop name - TODO
-- What I sell - TODO list three products and their prices in NPR.
-- Who buys - TODO describe one buyer and what they need.
-- Pages - TODO list where a buyer starts and how they finish.
-- Out of scope - TODO name two things to leave for later.
+- Shop name - Jhola Ghar ("bag house" in Nepali)
+- What I sell - bags for school, work, parties and casual use
+- Who buys - school and college students in the Kathmandu Valley.
+  They shop on their phones and need an affordable bag that suits their day.
+- Look - teal and light grey, clean and simple. See [Style](STYLE.md).
+- Deadline - none yet
 
-## Example only | Himalayan handicrafts
+## Starter products
 
-Delete this section after writing your plan.
+These are starting prices and may change.
 
-- Shop name - Himalayan Handicrafts
-- Products - felt pouch (NPR 450), woven scarf (NPR 1,500), paper journal (NPR 600)
-- Buyers - people in Kathmandu looking for handmade gifts under NPR 2,000
-- Pages - catalogue, product details, sign-in, checkout, my orders and admin
-- Cart - a side panel that opens from any shop page
-- Out of scope - international shipping, custom orders and real payments
+| Product | Category | Price |
+| --- | --- | --- |
+| Casual fabric tote | Casual | NPR 800 |
+| Durable school backpack | School | NPR 1,500 |
+| Work laptop bag | Work | NPR 2,000 |
+
+Budget fabric bags start around NPR 800 and durable bags at NPR 1,500 or more.
+
+## Pages
+
+A buyer starts at the catalogue and finishes with a receipt in My orders.
+
+1. Catalogue - see all bags and filter by School, Work, Party or Casual
+2. Product details - photos, price, material, stock, ratings and reviews
+3. Cart - a side panel that opens from any shop page
+4. Sign-in - needed before paying
+5. Checkout - review the order and pay with a Khalti test payment
+6. My orders - see past orders and receipts
+7. Admin - only the shop owner can add and edit bags
+
+## Ratings and reviews
+
+- Give a bag 1 to 5 stars, where 5 is the best, and write a review.
+- Only signed-in customers who bought the bag can review it.
+- Build this after orders and test payments work (step 7).
+
+## Out of scope
+
+- Real payments (Khalti sandbox only)
+- Delivery outside the Kathmandu Valley
+- Custom or printed bags
+- Discount codes and wishlists
+
+## Still to decide
+
+- TODO - Check that the name Jhola Ghar is free to use.
+- TODO - Choose a first party bag and its price.
+- TODO - Write each bag's description, material, size and stock count.
+- TODO - Take product photos or get permission to use them.
+- TODO - Decide the delivery fee and how to collect the address and phone number.
+- TODO - Decide the return policy and contact details.
