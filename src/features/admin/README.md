@@ -1,1 +1,1 @@
-TODO - Add your product editor and image upload here.
+The owner's bag list, edit form and photo upload. See [the guide](../../../docs/features/admin.md).

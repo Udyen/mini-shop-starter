@@ -1,1 +1,1 @@
-TODO - Add your cart panel and quantity controls here.
+The cart panel and quantity controls. See [the guide](../../../docs/features/cart.md).

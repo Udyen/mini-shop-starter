@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Colour tokens from docs/STYLE.md. Change colours here only. */
+:root {
+  color-scheme: light;
+  --background: #FFFFFF;
+  --card: #FFFFFF;
+  --card-foreground: var(--foreground);
+  --foreground: #0F172A;
+  --primary: #115E59;
+  --primary-foreground: #FFFFFF;
+  --accent: #C2410C;
+  --accent-foreground: #FFFFFF;
+  --hero: #134E4A;
+  --hero-foreground: #FFFFFF;
+  --ink: #1C1917;
+  --warm: #FDF6F0;
+  --tile-amber: #F59E0B;
+  --tile-teal: #5EAAA3;
+  --muted: #F1F5F9;
+  --muted-foreground: #475569;
+  --border: #CBD5E1;
+  --input: #64748B;
+  --success: #166534;
+  --destructive: #991B1B;
+  --ring: var(--primary);
+  --radius: 12px;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0F172A;
+  --card: #1E293B;
+  --foreground: #F8FAFC;
+  --primary: #5EEAD4;
+  --primary-foreground: #042F2E;
+  --accent: #FDBA74;
+  --accent-foreground: #431407;
+  --hero: #134E4A;
+  --hero-foreground: #FFFFFF;
+  --ink: #0C0A09;
+  --warm: #1E293B;
+  --tile-amber: #F59E0B;
+  --tile-teal: #5EAAA3;
+  --muted: #334155;
+  --muted-foreground: #CBD5E1;
+  --border: #475569;
+  --input: #94A3B8;
+  --success: #86EFAC;
+  --destructive: #FCA5A5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-ink: var(--ink);
+  --color-warm: var(--warm);
+  --color-tile-amber: var(--tile-amber);
+  --color-tile-teal: var(--tile-teal);
+  --color-input: var(--input);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --font-display: "Arial Black", "Segoe UI Black", Roboto, system-ui, sans-serif;
+  --font-sans: system-ui, sans-serif;
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-base text-foreground;
+  }
+  .font-display {
+    font-weight: 900;
+  }
+}

@@ -18,7 +18,9 @@ Show newest orders first.
 Use OrderStatusBadge for pending, paid and failed.
 Display saved item names and prices even if the catalogue changes.
 Use Supabase policies to protect both tables.
-TODO - Write a message for customers with no orders.
+An empty account sees "You have no orders yet. When you buy a bag, its receipt will be here."
+If a bag sells out while someone is paying, the order is still paid and `stock_conflict` is true.
+Find these orders in the Supabase Table Editor and sort them out by hand.
 
 ## Acceptance checklist
 

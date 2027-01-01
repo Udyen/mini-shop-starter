@@ -18,7 +18,7 @@ Combine repeated additions into one line.
 Use QuantityStepper for whole numbers from one to available stock.
 Provide a separate Remove button.
 Calculate the estimated total in paisa.
-TODO - Pick a short message for an empty cart.
+An empty cart says "Your cart is empty. Add a bag you like and it will wait here."
 
 ## Acceptance checklist
 

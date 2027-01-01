@@ -31,10 +31,12 @@ Use the component name as the .tsx filename.
 | Component | Folder | Props |
 | --- | --- | --- |
 | ProductCard | catalog/components/ | product: Product, onAdd?: (id: string) => void |
+| HomeHero | catalog/components/ | product: Product or undefined |
+| CategoryTiles | catalog/components/ | products: Product[] |
 | PriceTag | catalog/components/ | paisa: number |
 | QuantityStepper | cart/components/ | value: number, max: number, onChange: (next: number) => void |
 | CartSummary | cart/components/ | items: CartLine[], onCheckout?: () => void |
-| OrderStatusBadge | orders/components/ | status: 'pending' or 'paid' or 'failed' |
+| OrderStatusBadge | orders/components/ | order: its status and payment_method |
 
 Product uses the product fields in [Architecture](ARCHITECTURE.md).
 CartLine pairs a product with a quantity.

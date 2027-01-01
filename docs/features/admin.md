@@ -15,7 +15,13 @@ profiles.role, products and the product-images bucket in Supabase Storage
 ## Rules
 
 TODO - Choose a product photo you have permission to use.
-Assign your admin account in Supabase.
+Assign your admin account in Supabase. Sign up in the shop first, then run this in the SQL Editor with your own email.
+
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'YOUR_EMAIL');
+```
+
 Check the role in database and Storage policies even when the page is hidden.
 Validate image type and size before storing it.
 Convert NPR to whole paisa and reject negative stock.

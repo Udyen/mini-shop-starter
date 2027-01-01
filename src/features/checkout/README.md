@@ -1,1 +1,1 @@
-TODO - Add your checkout and payment return screens here.
+Order review and payment result. The server part is in api/payment.ts. See [the guide](../../../docs/features/checkout.md).
