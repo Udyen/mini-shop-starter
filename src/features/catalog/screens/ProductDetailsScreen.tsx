@@ -1,9 +1,11 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
+import { PhotoZoom } from '../components/PhotoZoom'
 import { PriceTag } from '../components/PriceTag'
-import { ProductPhoto } from '../components/ProductPhoto'
 import { StockBadge } from '../components/StockBadge'
-import { subBrandName, type Category, type Product } from '../types'
+import { SubBrandLabel } from '../components/SubBrandLabel'
+import { subBrands } from '../data/subBrands'
+import type { Category, Product } from '../types'
 
 type ProductDetailsScreenProps = {
   product: Product | undefined
@@ -25,13 +27,18 @@ export function ProductDetailsScreen({ product, backTo, onAdd, children }: Produ
   return (
     <div className="flex flex-col items-start gap-6">
       <Button asChild variant="outline">
-        <a href={backTo ? `#/category/${backTo}` : '#/category/all'}>Back to {backTo ?? 'all'} bags</a>
+        <a href={backTo ? `#/category/${backTo}` : '#/category/all'}>Back to {backTo ? subBrands[backTo].name : 'all bags'}</a>
       </Button>
       {product ? (
         <article className="grid w-full gap-8 md:grid-cols-2 lg:gap-16">
-          <ProductPhoto product={product} className="aspect-square rounded-md bg-muted" />
+          <PhotoZoom product={product} />
           <div className="flex flex-col gap-4 md:justify-center">
-            <p className="font-semibold text-muted-foreground">{subBrandName(product.category)}</p>
+            <a
+              href={`#/category/${product.category}`}
+              className="inline-flex min-h-11 items-center self-start rounded-md font-semibold underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <SubBrandLabel category={product.category} />
+            </a>
             <h1 ref={heading} tabIndex={-1} className="text-4xl font-bold outline-none">
               {product.name}
             </h1>

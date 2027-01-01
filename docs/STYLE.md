@@ -27,8 +27,10 @@ Use :root for light mode and .dark for dark mode.
 | Text on banner, tiles and footer | --hero-foreground | #FFFFFF | #FFFFFF | text-hero-foreground |
 | Footer and photo shade | --ink | #1C1917 | #0C0A09 | bg-ink |
 | Warm section | --warm | #FDF6F0 | #1E293B | bg-warm |
-| Category tiles | --tile-amber | #F59E0B | #F59E0B | bg-tile-amber |
-| Category tiles | --tile-teal | #5EAAA3 | #5EAAA3 | bg-tile-teal |
+| Pathshala | --brand-pathshala | #3730A3 | #3730A3 | bg-brand-pathshala |
+| Daftar | --brand-daftar | #134E4A | #134E4A | bg-brand-daftar |
+| Ghumgham | --brand-ghumgham | #9A3412 | #9A3412 | bg-brand-ghumgham |
+| Utsav | --brand-utsav | #701A75 | #701A75 | bg-brand-utsav |
 | Decorative line | --border | #CBD5E1 | #475569 | border-border |
 | Form control edge | --input | #64748B | #94A3B8 | border-input |
 | Success text | --success | #166534 | #86EFAC | text-success |

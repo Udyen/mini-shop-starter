@@ -48,7 +48,7 @@ export function ShopPromises() {
             {icon}
           </svg>
           <p className="font-semibold">{title}</p>
-          <p className="text-muted-foreground">{text}</p>
+          <p>{text}</p>
         </li>
       ))}
     </ul>

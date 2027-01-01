@@ -36,3 +36,7 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2027-01-01 | Polish the phone layout later | The student asked for desktop first |
 | 2027-01-01 | Give each category a sub-brand: Pathshala, Daftar, Ghumgham and Utsav | The student liked the names; they group bags by use and need no database change |
 | 2027-01-01 | Price the demo bags at NPR 850, 1,450 and 1,850 and use demo photos | Close to similar bags seen on Daraz Nepal; this is a class demo |
+| 2027-01-01 | Give each sub-brand its own page, colour, tagline and Nepali name | The student wanted the sub-brands to stand out |
+| 2027-01-02 | Use tall photo tiles and hide Utsav until it has a bag | The student disliked the coloured strips under the photos |
+| 2027-01-02 | Drift small, faint, tilted backpacks from the top right to the bottom left behind the home page sections, in straight lines at four speeds, and keep them still for people who ask for less motion | The student asked for it |
+| 2027-01-02 | Zoom the bag photo in a small see-through window in the empty space left of the photo, or beside the mouse on narrower screens | The student tried both and did not want it covering the bag |

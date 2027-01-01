@@ -9,19 +9,6 @@ export const categoryLabels: Record<Category, string> = {
   casual: 'Casual',
 }
 
-/** Each category is sold under its own Jhola Ghar sub-brand. */
-export const subBrands: Record<Category, string> = {
-  school: 'Pathshala',
-  work: 'Daftar',
-  party: 'Utsav',
-  casual: 'Ghumgham',
-}
-
-/** The full name, such as "Jhola Ghar Pathshala". */
-export function subBrandName(category: Category) {
-  return `Jhola Ghar ${subBrands[category]}`
-}
-
 /** Field names match the products table in docs/ARCHITECTURE.md. */
 export type Product = {
   id: string

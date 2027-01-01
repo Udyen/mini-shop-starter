@@ -17,8 +17,10 @@
   --hero-foreground: #FFFFFF;
   --ink: #1C1917;
   --warm: #FDF6F0;
-  --tile-amber: #F59E0B;
-  --tile-teal: #5EAAA3;
+  --brand-pathshala: #3730A3;
+  --brand-daftar: #134E4A;
+  --brand-ghumgham: #9A3412;
+  --brand-utsav: #701A75;
   --muted: #F1F5F9;
   --muted-foreground: #475569;
   --border: #CBD5E1;
@@ -42,8 +44,10 @@
   --hero-foreground: #FFFFFF;
   --ink: #0C0A09;
   --warm: #1E293B;
-  --tile-amber: #F59E0B;
-  --tile-teal: #5EAAA3;
+  --brand-pathshala: #3730A3;
+  --brand-daftar: #134E4A;
+  --brand-ghumgham: #9A3412;
+  --brand-utsav: #701A75;
   --muted: #334155;
   --muted-foreground: #CBD5E1;
   --border: #475569;
@@ -65,8 +69,10 @@
   --color-hero-foreground: var(--hero-foreground);
   --color-ink: var(--ink);
   --color-warm: var(--warm);
-  --color-tile-amber: var(--tile-amber);
-  --color-tile-teal: var(--tile-teal);
+  --color-brand-pathshala: var(--brand-pathshala);
+  --color-brand-daftar: var(--brand-daftar);
+  --color-brand-ghumgham: var(--brand-ghumgham);
+  --color-brand-utsav: var(--brand-utsav);
   --color-input: var(--input);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -76,8 +82,16 @@
   --color-ring: var(--ring);
   --font-display: "Arial Black", "Segoe UI Black", Roboto, system-ui, sans-serif;
   --font-sans: system-ui, sans-serif;
+  --animate-drift: drift 20s linear infinite;
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
+}
+
+/* One drift of BackpackPattern.tsx, from the top right to the bottom left. */
+@keyframes drift {
+  to {
+    transform: translate(-200px, 200px);
+  }
 }
 
 @layer base {

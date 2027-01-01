@@ -32,7 +32,12 @@ Use the component name as the .tsx filename.
 | --- | --- | --- |
 | ProductCard | catalog/components/ | product: Product, onAdd?: (id: string) => void |
 | HomeHero | catalog/components/ | product: Product or undefined |
-| CategoryTiles | catalog/components/ | products: Product[] |
+| CategoryTiles | catalog/components/ | products: Product[], except?: Category |
+| SubBrandHero | catalog/components/ | category: Category, product: Product or undefined |
+| SubBrandNav | catalog/components/ | available: Category[], current: Category or null |
+| SubBrandLabel | catalog/components/ | category: Category |
+| PhotoZoom | catalog/components/ | product: Product |
+| BackpackPattern | catalog/components/ | none |
 | PriceTag | catalog/components/ | paisa: number |
 | QuantityStepper | cart/components/ | value: number, max: number, onChange: (next: number) => void |
 | CartSummary | cart/components/ | items: CartLine[], onCheckout?: () => void |

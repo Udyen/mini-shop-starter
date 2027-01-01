@@ -10,6 +10,8 @@ import { SignInScreen } from '@/features/auth/screens/SignInScreen'
 import { CartSheet } from '@/features/cart/components/CartSheet'
 import { useCart } from '@/features/cart/data/useCart'
 import { OfflineNotice } from '@/features/catalog/components/OfflineNotice'
+import { SubBrandNav } from '@/features/catalog/components/SubBrandNav'
+import { subBrands } from '@/features/catalog/data/subBrands'
 import { useProducts } from '@/features/catalog/data/useProducts'
 import { CatalogueScreen } from '@/features/catalog/screens/CatalogueScreen'
 import { ProductDetailsScreen } from '@/features/catalog/screens/ProductDetailsScreen'
@@ -36,6 +38,8 @@ export default function App() {
   const isDetails = page === 'bag'
   const product = isDetails ? products.find((item) => item.active && item.id === value) : undefined
   const category = page === 'category' ? (categories.find((item) => item === value) ?? null) : null
+  // A sub-brand with no bags gets no link, so nobody lands on an empty page.
+  const available = categories.filter((item) => products.some((bag) => bag.active && bag.category === item))
   // Supabase sends an expired email link back to "#error=...".
   const linkExpired = path.startsWith('error=')
   const isAccount = page === 'account' || linkExpired
@@ -174,6 +178,7 @@ export default function App() {
             )}
           </nav>
         </div>
+        <SubBrandNav available={available} current={product?.category ?? category} />
       </header>
       <main className={isWide ? 'w-full flex-1' : 'mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-8'}>
         {offlineSince !== null && (
@@ -183,7 +188,10 @@ export default function App() {
         )}
         {renderPage()}
       </main>
-      <SiteFooter deliveryFee={deliveryFeeText} />
+      <SiteFooter
+        deliveryFee={deliveryFeeText}
+        subBrands={available.map((item) => ({ name: subBrands[item].name, href: `#/category/${item}` }))}
+      />
       <CartSheet cart={cart} open={cartOpen} onOpenChange={setCartOpen} onCheckout={checkOut} />
       <Toaster />
     </div>

@@ -1,4 +1,5 @@
-import { categories, categoryLabels, type Category, type Product } from '../types'
+import { subBrands } from '../data/subBrands'
+import { categories, type Category, type Product } from '../types'
 
 type CategoryFiltersProps = {
   selected: Category | null
@@ -12,14 +13,14 @@ export function CategoryFilters({ selected, products }: CategoryFiltersProps) {
     ...categories
       .filter((category) => category === selected || products.some((product) => product.category === category))
       .map((category) => ({
-        label: categoryLabels[category],
+        label: subBrands[category].name,
         href: `#/category/${category}`,
         active: selected === category,
       })),
   ]
 
   return (
-    <nav aria-label="Bag categories">
+    <nav aria-label="Bag categories" className="self-start bg-background">
       <ul className="flex flex-wrap gap-x-6 gap-y-2">
         {options.map(({ label, href, active }) => (
           <li key={label}>
