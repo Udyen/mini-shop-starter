@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { isSampleDrawing } from '../data/productPhoto'
-import type { Product } from '../types'
+import { subBrandName, type Product } from '../types'
 import { PriceTag } from './PriceTag'
 import { ProductPhoto } from './ProductPhoto'
 import { StockBadge } from './StockBadge'
@@ -27,6 +27,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1">
+        <p className="text-sm text-muted-foreground">{subBrandName(product.category)}</p>
         <h3 className="text-lg font-semibold">
           {/* The link covers the whole card, so a click anywhere opens the bag. */}
           <a href={`#/bag/${product.id}`} className="outline-none after:absolute after:inset-0">

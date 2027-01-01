@@ -5,7 +5,7 @@ import { HomeHero } from '../components/HomeHero'
 import { ProductCard } from '../components/ProductCard'
 import { ShopPromises } from '../components/ShopPromises'
 import { isSampleDrawing } from '../data/productPhoto'
-import { categoryLabels, type Category, type Product } from '../types'
+import { categoryLabels, subBrandName, type Category, type Product } from '../types'
 
 type CatalogueScreenProps = {
   products: Product[]
@@ -24,9 +24,12 @@ export function CatalogueScreen({ products, category, home, onAdd }: CatalogueSc
 
   const bags = (
     <section aria-labelledby="bags-title" className={`${container} flex flex-col gap-6 py-12 md:py-16`}>
-      <Title id="bags-title" className="text-3xl font-bold">
-        {category ? `${categoryLabels[category]} bags` : home ? 'Our bags' : 'All bags'}
-      </Title>
+      <div className="flex flex-col gap-1">
+        <Title id="bags-title" className="text-3xl font-bold">
+          {category ? subBrandName(category) : home ? 'Our bags' : 'All bags'}
+        </Title>
+        {category && <p className="text-muted-foreground">{categoryLabels[category]} bags</p>}
+      </div>
       <CategoryFilters selected={category} products={active} />
       {visible.length > 0 ? (
         <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">

@@ -13,11 +13,22 @@ These are starting prices and may change.
 
 | Product | Category | Price |
 | --- | --- | --- |
-| Casual fabric tote | Casual | NPR 800 |
-| Durable school backpack | School | NPR 1,500 |
-| Work laptop bag | Work | NPR 2,000 |
+| Casual fabric tote | Casual | NPR 850 |
+| Durable school backpack | School | NPR 1,450 |
+| Work laptop bag | Work | NPR 1,850 |
 
 Budget fabric bags start around NPR 800 and durable bags at NPR 1,500 or more.
+
+## Sub-brands
+
+| Sub-brand | Category | Meaning |
+| --- | --- | --- |
+| Jhola Ghar Pathshala | School | School |
+| Jhola Ghar Daftar | Work | Office |
+| Jhola Ghar Ghumgham | Casual | Outings |
+| Jhola Ghar Utsav | Party | Celebration. Hidden until there is a party bag |
+
+TODO - Check that these names are free to use.
 
 ## Pages
 

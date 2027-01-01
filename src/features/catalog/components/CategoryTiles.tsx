@@ -1,12 +1,12 @@
 import { cn } from '@/lib/utils'
 import { isSampleDrawing, productPhotoUrl } from '../data/productPhoto'
-import { categories, type Category, type Product } from '../types'
+import { categories, subBrands, type Category, type Product } from '../types'
 
-const looks: Record<Category, { title: string; text: string; fill: string }> = {
-  school: { title: 'School days', text: 'Shop school bags', fill: 'bg-tile-amber' },
-  work: { title: 'Work days', text: 'Shop work bags', fill: 'bg-tile-teal' },
-  party: { title: 'Nights out', text: 'Shop party bags', fill: 'bg-tile-amber' },
-  casual: { title: 'Every day', text: 'Shop casual bags', fill: 'bg-tile-teal' },
+const looks: Record<Category, { text: string; fill: string }> = {
+  school: { text: 'Shop school bags', fill: 'bg-tile-amber' },
+  work: { text: 'Shop work bags', fill: 'bg-tile-teal' },
+  party: { text: 'Shop party bags', fill: 'bg-tile-amber' },
+  casual: { text: 'Shop casual bags', fill: 'bg-tile-teal' },
 }
 
 /** One tall tile for each category that has a bag. */
@@ -20,7 +20,7 @@ export function CategoryTiles({ products }: { products: Product[] }) {
   return (
     <ul className="grid gap-4 md:auto-cols-fr md:grid-flow-col">
       {tiles.map(({ category, product }) => {
-        const { title, text, fill } = looks[category]
+        const { text, fill } = looks[category]
         const url = productPhotoUrl(product.image_path)
         const drawing = isSampleDrawing(product.image_path)
         return (
@@ -45,7 +45,8 @@ export function CategoryTiles({ products }: { products: Product[] }) {
                 />
               )}
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-ink to-transparent" />
-              <span className="font-display text-3xl leading-none uppercase">{title}</span>
+              <span className="font-semibold">Jhola Ghar</span>
+              <span className="font-display text-3xl leading-none uppercase">{subBrands[category]}</span>
               <span className="mt-2 font-medium underline-offset-4 group-hover:underline">{text}</span>
             </a>
           </li>

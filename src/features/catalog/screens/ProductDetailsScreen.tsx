@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { PriceTag } from '../components/PriceTag'
 import { ProductPhoto } from '../components/ProductPhoto'
 import { StockBadge } from '../components/StockBadge'
-import type { Category, Product } from '../types'
+import { subBrandName, type Category, type Product } from '../types'
 
 type ProductDetailsScreenProps = {
   product: Product | undefined
@@ -31,6 +31,7 @@ export function ProductDetailsScreen({ product, backTo, onAdd, children }: Produ
         <article className="grid w-full gap-8 md:grid-cols-2 lg:gap-16">
           <ProductPhoto product={product} className="aspect-square rounded-md bg-muted" />
           <div className="flex flex-col gap-4 md:justify-center">
+            <p className="font-semibold text-muted-foreground">{subBrandName(product.category)}</p>
             <h1 ref={heading} tabIndex={-1} className="text-4xl font-bold outline-none">
               {product.name}
             </h1>

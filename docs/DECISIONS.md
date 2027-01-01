@@ -34,3 +34,5 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2027-01-01 | Always open in light mode | Bag photos look better on white |
 | 2027-01-01 | Hide a category until it has a bag | Nobody lands on an empty page |
 | 2027-01-01 | Polish the phone layout later | The student asked for desktop first |
+| 2027-01-01 | Give each category a sub-brand: Pathshala, Daftar, Ghumgham and Utsav | The student liked the names; they group bags by use and need no database change |
+| 2027-01-01 | Price the demo bags at NPR 850, 1,450 and 1,850 and use demo photos | Close to similar bags seen on Daraz Nepal; this is a class demo |

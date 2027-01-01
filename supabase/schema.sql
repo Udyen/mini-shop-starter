@@ -508,16 +508,16 @@ grant execute on function public.place_cod_order(uuid, jsonb, integer, text, tex
 grant execute on function public.close_cod_order(uuid, text) to authenticated;
 
 -- Starter bags, added only when the table is empty. -----------------------
--- TODO - Replace the sample descriptions, materials, stock counts and pictures.
+-- TODO - Replace the stock counts and pictures. Descriptions and materials suit the demo photos.
 
 insert into public.products (name, description, price_paisa, stock, image_path, category, material)
 select * from (values
-  ('Casual fabric tote', 'Sample description: a light bag for everyday trips.',
-    80000, 10, '/images/products/casual-fabric-tote.svg', 'casual', 'Sample: fabric'),
-  ('Durable school backpack', 'Sample description: a strong backpack for books and class supplies.',
-    150000, 3, '/images/products/durable-school-backpack.svg', 'school', 'Sample: durable fabric'),
-  ('Work laptop bag', 'Sample description: a bag for carrying a laptop and papers to work.',
-    200000, 10, '/images/products/work-laptop-bag.svg', 'work', 'Sample: durable fabric')
+  ('Casual fabric tote', 'A bright orange tote with a large flower print and a white scarf tied to the handle. Light and easy to carry on your shoulder for shopping, coffee or a day out.',
+    85000, 10, '/images/products/casual-fabric-tote.svg', 'casual', 'Printed fabric'),
+  ('Durable school backpack', 'A simple black backpack for school and college. It has a roomy main section for books, zip pockets at the front for small things and a pocket on each side.',
+    145000, 3, '/images/products/durable-school-backpack.svg', 'school', 'Faux leather (PU)'),
+  ('Work laptop bag', 'An orange messenger bag for work or college. The front flap covers your laptop and papers, and you can carry it by the top handle or the wide shoulder strap.',
+    185000, 10, '/images/products/work-laptop-bag.svg', 'work', 'Woven fabric')
 ) as starter
 where not exists (select 1 from public.products);
 
