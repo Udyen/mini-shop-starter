@@ -27,7 +27,7 @@ export function OrdersScreen() {
             <li key={order.id} className="flex flex-col items-start gap-2 rounded-lg border bg-card p-4 shadow-sm">
               <h2 className="text-lg font-semibold">{formatDate(order.created_at)}</h2>
               <PriceTag paisa={order.total_paisa} />
-              <OrderStatusBadge status={order.status} />
+              <OrderStatusBadge order={order} />
               <Button asChild variant="outline">
                 <a href={`#/orders/${order.id}`} aria-label={`See the order from ${formatDate(order.created_at)}`}>
                   See order

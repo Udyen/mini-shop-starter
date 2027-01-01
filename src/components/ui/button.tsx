@@ -8,8 +8,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        outline: 'border bg-card text-card-foreground hover:bg-muted',
+        default: 'bg-accent text-accent-foreground hover:bg-accent/90',
+        outline: 'border border-input bg-card text-card-foreground hover:bg-muted',
       },
     },
     defaultVariants: { variant: 'default' },

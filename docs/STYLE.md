@@ -1,8 +1,8 @@
 # Shop style
 
-Jhola Ghar uses teal and light grey for a clean, simple look.
-Headings use Georgia and body text uses the device's own font.
-Check both themes after each change.
+Jhola Ghar uses teal with orange buttons, large photos and short, heavy headlines.
+The shop always opens in light mode so bag photos look their best.
+The dark colours are kept for later, but nothing turns them on.
 
 - TODO - Choose a logo or use the shop name as text.
 
@@ -14,14 +14,23 @@ Use :root for light mode and .dark for dark mode.
 
 | Job | shadcn variable | Light | Dark | Tailwind class |
 | --- | --- | --- | --- | --- |
-| Page | --background | #F8FAFC | #0F172A | bg-background |
+| Page | --background | #FFFFFF | #0F172A | bg-background |
 | Surface | --card | #FFFFFF | #1E293B | bg-card |
 | Text | --foreground | #0F172A | #F8FAFC | text-foreground |
 | Primary | --primary | #115E59 | #5EEAD4 | bg-primary |
-| Button label | --primary-foreground | #FFFFFF | #042F2E | text-primary-foreground |
+| Text on primary | --primary-foreground | #FFFFFF | #042F2E | text-primary-foreground |
 | Muted fill | --muted | #F1F5F9 | #334155 | bg-muted |
 | Muted text | --muted-foreground | #475569 | #CBD5E1 | text-muted-foreground |
-| Border | --border | #64748B | #94A3B8 | border-border |
+| Main button | --accent | #C2410C | #FDBA74 | bg-accent |
+| Main button label | --accent-foreground | #FFFFFF | #431407 | text-accent-foreground |
+| Banner | --hero | #134E4A | #134E4A | bg-hero |
+| Text on banner, tiles and footer | --hero-foreground | #FFFFFF | #FFFFFF | text-hero-foreground |
+| Footer and photo shade | --ink | #1C1917 | #0C0A09 | bg-ink |
+| Warm section | --warm | #FDF6F0 | #1E293B | bg-warm |
+| Category tiles | --tile-amber | #F59E0B | #F59E0B | bg-tile-amber |
+| Category tiles | --tile-teal | #5EAAA3 | #5EAAA3 | bg-tile-teal |
+| Decorative line | --border | #CBD5E1 | #475569 | border-border |
+| Form control edge | --input | #64748B | #94A3B8 | border-input |
 | Success text | --success | #166534 | #86EFAC | text-success |
 | Error text | --destructive | #991B1B | #FCA5A5 | text-destructive |
 
@@ -38,7 +47,8 @@ For Tailwind 4, map each variable in `@theme inline` like this.
 
 ## Type and layout
 
-- Headings use --font-serif (Georgia, serif) and body uses --font-sans (system-ui, sans-serif).
+- The shop name, banner and tile titles use font-display (Arial Black or the device's heaviest font) in capitals.
+- Other headings and body text use --font-sans (system-ui, sans-serif).
 - Start body text at 16px and headings at 24px. Use 18px for product card titles.
 - Use 4px for tiny gaps and multiples of 8px for larger spaces.
 - Use gap-1, gap-2, gap-4, gap-6 and gap-8 for 4, 8, 16, 24 and 32px.

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { LoadMessage } from '@/components/ui/load-message'
+import { SiteFooter } from '@/components/ui/site-footer'
 import { Toaster } from '@/components/ui/sonner'
 import { AdminScreen } from '@/features/admin/screens/AdminScreen'
 import { useAuth } from '@/features/auth/data/useAuth'
@@ -13,6 +14,7 @@ import { useProducts } from '@/features/catalog/data/useProducts'
 import { CatalogueScreen } from '@/features/catalog/screens/CatalogueScreen'
 import { ProductDetailsScreen } from '@/features/catalog/screens/ProductDetailsScreen'
 import { categories } from '@/features/catalog/types'
+import { deliveryFeeText } from '@/features/checkout/data/cashOrder'
 import { CheckoutScreen } from '@/features/checkout/screens/CheckoutScreen'
 import { PaymentReturnScreen } from '@/features/checkout/screens/PaymentReturnScreen'
 import { OrdersScreen } from '@/features/orders/screens/OrdersScreen'
@@ -21,7 +23,7 @@ import { Reviews } from '@/features/reviews/components/Reviews'
 import { useHashPath } from '@/lib/useHashPath'
 
 const navItem =
-  'flex min-h-11 flex-1 items-center justify-center rounded-md px-1 font-medium whitespace-nowrap text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-muted lg:px-4'
+  'flex min-h-11 flex-1 items-center justify-center rounded-md px-1 font-medium whitespace-nowrap outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:font-bold aria-[current=page]:text-primary lg:px-4'
 
 export default function App() {
   const { status, products, offlineSince, retry, refresh } = useProducts()
@@ -42,6 +44,10 @@ export default function App() {
   const isCheckout = page === 'checkout'
   const isShop = !isDetails && !isAccount && !isAdmin && !isOrders && !isCheckout
 
+  const isHome = isShop && page !== 'category'
+  // The home page and the bag lists fill the whole width. Other pages sit in a column.
+  const isWide = isShop && status === 'ready'
+
   // Remember the chosen filter so the details page can lead back to it.
   const [lastCategory, setLastCategory] = useState(category)
   if (isShop && category !== lastCategory) setLastCategory(category)
@@ -50,10 +56,10 @@ export default function App() {
     document.title = product ? `${product.name} | Jhola Ghar` : 'Jhola Ghar'
   }, [product])
 
-  // Other pages start at the top. The catalogue keeps its place when going back.
+  // Other pages start at the top. The home page keeps its place when going back.
   useEffect(() => {
-    if (!isShop) window.scrollTo(0, 0)
-  }, [isShop, path])
+    if (!isHome) window.scrollTo(0, 0)
+  }, [isHome, path])
 
   function addToCart(id: string) {
     const name = products.find((item) => item.id === id)?.name
@@ -76,6 +82,11 @@ export default function App() {
     refresh() // The stock went down.
   }
 
+  function showPlacedOrder(orderId: string) {
+    window.location.hash = `#/orders/${orderId}`
+    finishOrder()
+  }
+
   function renderPage(): ReactNode {
     if (isAccount) {
       if (!auth.ready) return <p role="status">Loading...</p>
@@ -93,7 +104,7 @@ export default function App() {
       if (!auth.user) {
         return (
           <SignInScreen
-            message={isCheckout ? 'Sign in to pay for your bags. Your cart is saved.' : 'Sign in to see your orders.'}
+            message={isCheckout ? 'Sign in to order your bags. Your cart is saved.' : 'Sign in to see your orders.'}
           />
         )
       }
@@ -105,7 +116,17 @@ export default function App() {
       if (isOrders) return <OrdersScreen key={auth.user.id} />
     }
     if (status !== 'ready') return <LoadMessage status={status} what="the bags" onRetry={retry} />
-    if (isCheckout) return <CheckoutScreen lines={cart.lines} onEditCart={openCart} onChanged={refresh} offline={offlineSince !== null} />
+    if (isCheckout) {
+      return (
+        <CheckoutScreen
+          lines={cart.lines}
+          onEditCart={openCart}
+          onChanged={refresh}
+          onPlaced={showPlacedOrder}
+          offline={offlineSince !== null}
+        />
+      )
+    }
     if (isDetails) {
       return (
         <ProductDetailsScreen product={product} backTo={lastCategory} onAdd={addToCart}>
@@ -113,16 +134,19 @@ export default function App() {
         </ProductDetailsScreen>
       )
     }
-    return <CatalogueScreen products={products} category={category} onAdd={addToCart} />
+    return <CatalogueScreen products={products} category={category} home={isHome} onAdd={addToCart} />
   }
 
   return (
     <div className="flex min-h-dvh flex-col pb-20 lg:pb-0">
+      <p className="bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
+        {deliveryFeeText} delivery in the Valley. Pay cash when it arrives.
+      </p>
       <header className="border-b bg-card">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-2">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8">
           <a
             href="#/"
-            className="inline-flex min-h-11 items-center rounded-md font-serif text-2xl font-semibold text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex min-h-11 items-center rounded-md font-display text-2xl text-primary uppercase outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Jhola Ghar
           </a>
@@ -151,10 +175,15 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-        {offlineSince !== null && <OfflineNotice savedAt={offlineSince} onRetry={refresh} />}
+      <main className={isWide ? 'w-full flex-1' : 'mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-8'}>
+        {offlineSince !== null && (
+          <div className={isWide ? 'mx-auto max-w-7xl px-4 pt-6 md:px-8' : undefined}>
+            <OfflineNotice savedAt={offlineSince} onRetry={refresh} />
+          </div>
+        )}
         {renderPage()}
       </main>
+      <SiteFooter deliveryFee={deliveryFeeText} />
       <CartSheet cart={cart} open={cartOpen} onOpenChange={setCartOpen} onCheckout={checkOut} />
       <Toaster />
     </div>

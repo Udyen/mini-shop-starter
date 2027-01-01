@@ -1,26 +1,35 @@
-import { Button } from '@/components/ui/button'
-import { categories, categoryLabels, type Category } from '../types'
+import { categories, categoryLabels, type Category, type Product } from '../types'
 
-export function CategoryFilters({ selected }: { selected: Category | null }) {
+type CategoryFiltersProps = {
+  selected: Category | null
+  /** A category with no bags is left out, unless it is the one on screen. */
+  products: Product[]
+}
+
+export function CategoryFilters({ selected, products }: CategoryFiltersProps) {
   const options = [
-    { label: 'All', href: '#/', active: selected === null },
-    ...categories.map((category) => ({
-      label: categoryLabels[category],
-      href: `#/category/${category}`,
-      active: selected === category,
-    })),
+    { label: 'All', href: '#/category/all', active: selected === null },
+    ...categories
+      .filter((category) => category === selected || products.some((product) => product.category === category))
+      .map((category) => ({
+        label: categoryLabels[category],
+        href: `#/category/${category}`,
+        active: selected === category,
+      })),
   ]
 
   return (
     <nav aria-label="Bag categories">
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-x-6 gap-y-2">
         {options.map(({ label, href, active }) => (
           <li key={label}>
-            <Button asChild variant={active ? 'default' : 'outline'}>
-              <a href={href} aria-current={active ? 'true' : undefined}>
-                {label}
-              </a>
-            </Button>
+            <a
+              href={href}
+              aria-current={active ? 'true' : undefined}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center border-b-2 border-transparent font-semibold outline-none hover:border-border focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:border-accent aria-[current=true]:text-accent"
+            >
+              {label}
+            </a>
           </li>
         ))}
       </ul>

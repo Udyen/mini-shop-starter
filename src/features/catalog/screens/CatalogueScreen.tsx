@@ -1,28 +1,35 @@
 import { Button } from '@/components/ui/button'
 import { CategoryFilters } from '../components/CategoryFilters'
+import { CategoryTiles } from '../components/CategoryTiles'
+import { HomeHero } from '../components/HomeHero'
 import { ProductCard } from '../components/ProductCard'
-import type { Category, Product } from '../types'
+import { ShopPromises } from '../components/ShopPromises'
+import { isSampleDrawing } from '../data/productPhoto'
+import { categoryLabels, type Category, type Product } from '../types'
 
 type CatalogueScreenProps = {
   products: Product[]
   category: Category | null
+  /** The home page adds the banner, category tiles and promises around the bags. */
+  home: boolean
   onAdd?: (id: string) => void
 }
 
-export function CatalogueScreen({ products, category, onAdd }: CatalogueScreenProps) {
-  const visible = products.filter(
-    (product) => product.active && (category === null || product.category === category),
-  )
+const container = 'mx-auto w-full max-w-7xl px-4 md:px-8'
 
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Bags for school, work and every day</h1>
-        <p className="text-muted-foreground">Made for students in the Kathmandu Valley.</p>
-      </div>
-      <CategoryFilters selected={category} />
+export function CatalogueScreen({ products, category, home, onAdd }: CatalogueScreenProps) {
+  const active = products.filter((product) => product.active)
+  const visible = active.filter((product) => category === null || product.category === category)
+  const Title = home ? 'h2' : 'h1'
+
+  const bags = (
+    <section aria-labelledby="bags-title" className={`${container} flex flex-col gap-6 py-12 md:py-16`}>
+      <Title id="bags-title" className="text-3xl font-bold">
+        {category ? `${categoryLabels[category]} bags` : home ? 'Our bags' : 'All bags'}
+      </Title>
+      <CategoryFilters selected={category} products={active} />
       {visible.length > 0 ? (
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((product) => (
             <li key={product.id}>
               <ProductCard product={product} onAdd={onAdd} />
@@ -30,17 +37,41 @@ export function CatalogueScreen({ products, category, onAdd }: CatalogueScreenPr
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-start gap-4 rounded-lg border bg-card p-4">
+        <div className="flex flex-col items-start gap-4">
           <p>
             {category ? `We have no ${category} bags yet. Take a look at our other bags.` : 'We have no bags to show yet. Please check back soon.'}
           </p>
           {category && (
             <Button asChild>
-              <a href="#/">See all bags</a>
+              <a href="#/category/all">See all bags</a>
             </Button>
           )}
         </div>
       )}
-    </div>
+    </section>
+  )
+
+  if (!home) return bags
+
+  return (
+    <>
+      <HomeHero product={active.find((product) => product.image_path && !isSampleDrawing(product.image_path))} />
+      {active.length > 0 && (
+        <section aria-labelledby="tiles-title" className="bg-warm">
+          <div className={`${container} flex flex-col gap-6 py-12 md:py-16`}>
+            <h2 id="tiles-title" className="text-3xl font-bold">
+              Where are you taking it?
+            </h2>
+            <CategoryTiles products={active} />
+          </div>
+        </section>
+      )}
+      {bags}
+      <section aria-label="Why shop with us" className="bg-warm">
+        <div className={`${container} py-12`}>
+          <ShopPromises />
+        </div>
+      </section>
+    </>
   )
 }

@@ -25,3 +25,12 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2026-12-31 | Show "Verified buyer" beside reviews and allow no edits | Simplest choice that keeps names private; the student can change it |
 | 2026-12-31 | Save only the public catalogue and its photos for offline use | Accounts, orders and payments must never be cached |
 | 2026-12-31 | Leave the optional Capacitor app for later | Finish the web shop first |
+| 2027-01-01 | Take cash on delivery only and keep the Khalti code for later | Simpler to start; online payment can return later |
+| 2027-01-01 | Charge a flat NPR 100 to deliver in Kathmandu, Lalitpur or Bhaktapur | The student set the fee; delivery stays inside the Valley |
+| 2027-01-01 | Take stock when a cash order is placed and return it if cancelled | Two buyers cannot order the last bag |
+| 2027-01-01 | Allow three open cash orders per buyer | One account cannot reserve all the stock |
+| 2027-01-01 | Redesign the shop after cash on delivery, led by Bellroy with some Dakine | The student prefers these; see DESIGN-NOTES.md |
+| 2027-01-01 | Redesign the desktop shop now with teal, orange buttons and a large banner | The student found the old look too plain; replaces the earlier grey look and font choice |
+| 2027-01-01 | Always open in light mode | Bag photos look better on white |
+| 2027-01-01 | Hide a category until it has a bag | Nobody lands on an empty page |
+| 2027-01-01 | Polish the phone layout later | The student asked for desktop first |

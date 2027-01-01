@@ -27,9 +27,9 @@ A buyer starts at the catalogue and finishes with a receipt in My orders.
 2. Product details - photos, price, material, stock, ratings and reviews
 3. Cart - a side panel that opens from any shop page
 4. Sign-in - needed before paying
-5. Checkout - review the order and pay with a Khalti test payment
+5. Checkout - enter delivery details, review the order and choose cash on delivery
 6. My orders - see past orders and receipts
-7. Admin - only the shop owner can add and edit bags
+7. Admin - only the shop owner can add and edit bags and manage orders
 
 ## Ratings and reviews
 
@@ -39,7 +39,7 @@ A buyer starts at the catalogue and finishes with a receipt in My orders.
 
 ## Out of scope
 
-- Real payments (Khalti sandbox only)
+- Online payments for now (the Khalti sandbox code is kept for later)
 - Delivery outside the Kathmandu Valley
 - Custom or printed bags
 - Discount codes and wishlists
@@ -50,5 +50,4 @@ A buyer starts at the catalogue and finishes with a receipt in My orders.
 - TODO - Choose a first party bag and its price.
 - TODO - Write each bag's description, material, size and stock count.
 - TODO - Take product photos or get permission to use them.
-- TODO - Decide the delivery fee and how to collect the address and phone number.
 - TODO - Decide the return policy and contact details.

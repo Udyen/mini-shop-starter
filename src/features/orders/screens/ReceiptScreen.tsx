@@ -26,14 +26,19 @@ export function ReceiptScreen({ orderId }: { orderId: string }) {
           <div className="flex flex-col items-start gap-2">
             <h1 className="text-2xl font-semibold">{order.status === 'paid' ? 'Receipt' : 'Order'}</h1>
             <p className="text-muted-foreground">{formatDate(order.created_at)}</p>
-            <OrderStatusBadge status={order.status} />
+            <OrderStatusBadge order={order} />
           </div>
+          {order.payment_method === 'cod' && order.status === 'pending' && (
+            <p>
+              Your order is placed. Have {formatPaisa(order.total_paisa)} ready in cash when it arrives.
+            </p>
+          )}
           {order.stock_conflict && (
             <p className="rounded-lg border bg-card p-4">
               Your payment arrived, but a bag may have sold out at the same moment. The shop is checking this order.
             </p>
           )}
-          {order.status === 'pending' && (
+          {order.payment_method === 'khalti' && order.status === 'pending' && (
             <Button asChild>
               <a href={`#/payment/${order.id}`}>Check payment</a>
             </Button>
@@ -52,11 +57,28 @@ export function ReceiptScreen({ orderId }: { orderId: string }) {
                 </li>
               ))}
             </ul>
+            {order.delivery_fee_paisa > 0 && (
+              <div className="flex flex-wrap justify-between gap-2 border-b py-4">
+                <p>Delivery</p>
+                <p>{formatPaisa(order.delivery_fee_paisa)}</p>
+              </div>
+            )}
             <div className="flex flex-wrap items-center justify-between gap-2 py-4">
               <p className="font-semibold">Total</p>
               <PriceTag paisa={order.total_paisa} />
             </div>
           </div>
+          {order.delivery_address && (
+            <section aria-labelledby="delivery-title" className="wrap-anywhere">
+              <h2 id="delivery-title" className="text-lg font-semibold">
+                Delivery
+              </h2>
+              <p>{order.delivery_name}</p>
+              <p>{order.delivery_phone}</p>
+              <p className="whitespace-pre-line">{order.delivery_address}</p>
+              <p>{order.delivery_area}</p>
+            </section>
+          )}
           <dl className="text-sm text-muted-foreground">
             <dt className="font-semibold">Order number</dt>
             <dd className="wrap-anywhere">{order.id}</dd>

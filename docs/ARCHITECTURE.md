@@ -73,7 +73,7 @@ Store money as whole paisa (100 paisa = NPR 1).
 | --- | --- |
 | products | id, name, description, price_paisa, stock, image_path, active, category, material |
 | profiles | id (Auth user ID), role (customer or admin) |
-| orders | id, user_id, total_paisa, status, pidx (unique), transaction_id (unique), created_at, stock_conflict |
+| orders | id, user_id, total_paisa, status, pidx (unique), transaction_id (unique), created_at, stock_conflict, payment_method (khalti or cod), delivery_fee_paisa, delivery_name, delivery_phone, delivery_area, delivery_address |
 | order_items | id, order_id, product_id, product_name, unit_price_paisa, quantity |
 
 Link orders.user_id to profiles.id.
@@ -91,8 +91,8 @@ These rules decide which rows a user can read or change.
 - Create customer profiles automatically on signup with a database trigger.
 - Users can read their own profile but cannot change roles.
 - Only the project owner assigns admins in Supabase.
-- Customers can read only their orders and those orders' items.
-- Only trusted server code can write orders and items.
+- Customers can read only their orders and those orders' items. Admins can read all of them.
+- Only trusted server code and the database functions below can write orders and items.
 
 ## Reviews table (after step 7)
 
@@ -112,8 +112,12 @@ Create the four tables above at step 4 and add this one later.
 
 ## Delivery details
 
-- TODO - Decide where to store the delivery address and phone number.
-  The orders table has no fields for them yet. Only the customer and shop owner should see them.
+Each cash order stores the name, phone, area and address. Only the customer and shop owner can read them.
+Two database functions handle cash on delivery, so it needs no Vercel function.
+
+- `place_cod_order` uses the signed-in user, rechecks prices and stock, adds the NPR 100 fee and takes the stock.
+  One buyer can have three open cash orders at most.
+- `close_cod_order` works for admins only. It marks an order paid, or cancels it and puts the stock back.
 
 ## Browser and server
 

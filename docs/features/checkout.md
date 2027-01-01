@@ -1,4 +1,7 @@
-# Test checkout
+# Checkout
+
+The shop takes cash on delivery only for now. See [Delivery details](../ARCHITECTURE.md#delivery-details).
+The Khalti guide below is kept for when online payment returns.
 
 ## Goal
 

@@ -25,13 +25,13 @@ export function ProductDetailsScreen({ product, backTo, onAdd, children }: Produ
   return (
     <div className="flex flex-col items-start gap-6">
       <Button asChild variant="outline">
-        <a href={backTo ? `#/category/${backTo}` : '#/'}>Back to {backTo ?? 'all'} bags</a>
+        <a href={backTo ? `#/category/${backTo}` : '#/category/all'}>Back to {backTo ?? 'all'} bags</a>
       </Button>
       {product ? (
-        <article className="grid w-full gap-6 md:grid-cols-2">
-          <ProductPhoto product={product} className="rounded-lg border" />
-          <div className="flex flex-col gap-4">
-            <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold outline-none">
+        <article className="grid w-full gap-8 md:grid-cols-2 lg:gap-16">
+          <ProductPhoto product={product} className="aspect-square rounded-md bg-muted" />
+          <div className="flex flex-col gap-4 md:justify-center">
+            <h1 ref={heading} tabIndex={-1} className="text-4xl font-bold outline-none">
               {product.name}
             </h1>
             <PriceTag paisa={product.price_paisa} />

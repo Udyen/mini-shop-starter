@@ -37,7 +37,7 @@ export async function startPayment(lines: CartLine[]): Promise<StartResult> {
   return { problem: 'failed' }
 }
 
-export async function verifyPayment(orderId: string): Promise<OrderStatus | 'not-found' | 'error'> {
+export async function verifyPayment(orderId: string): Promise<Exclude<OrderStatus, 'cancelled'> | 'not-found' | 'error'> {
   try {
     const { ok, data } = await callServer({ action: 'verify', orderId })
     if (ok && (data.status === 'paid' || data.status === 'pending' || data.status === 'failed')) return data.status
